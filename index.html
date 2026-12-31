@@ -8,6 +8,7 @@
 <title>Mikołaj Marcinkiewicz, konsultant Comarch ERP XL</title>
 <meta name="description" content="Interaktywne CV: konsultant ds. wdrożeń Comarch ERP XL, produkcja, kontrola jakości, MES i APS.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2l9 5v10l-9 5-9-5V7z' fill='%230b7780'/%3E%3Cpath d='M12 2l9 5-9 5-9-5z' fill='%238cc5c8'/%3E%3C/svg%3E">
+<script data-start>document.documentElement.classList.add("wait");addEventListener("load",function(){setTimeout(function(){document.documentElement.classList.remove("wait")},800)})</script>
 <style>
 /* krój:start */
 /* CV Sans: okrojone Lato, (c) 2011-2015 tyPoland Lukasz Dziedzic, SIL Open Font License 1.1, http://scripts.sil.org/OFL */
@@ -29,6 +30,7 @@ button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;paddin
 :focus-visible{outline:3px solid var(--mark);outline-offset:3px}
 h2:focus,h1:focus{outline:0}
 [hidden]{display:none!important}
+body{transition:opacity .3s}.wait body{opacity:0;transition:none}
 ul{padding:0;list-style:none;display:grid;gap:.55rem}
 main li{padding-left:1.4rem;position:relative}
 main li::before{content:"";position:absolute;left:0;top:.7em;width:.8rem;height:2px;background:var(--mark)}
@@ -609,7 +611,7 @@ function asBar() { const w = innerWidth, h = innerHeight, b = h <= 520 && w > h 
 const flight = (from, to, dur, wait) => { fly = { from, to, now: from.slice(), dur, t: -wait }; area = { x: from[0], y: from[1], k: from[2] }; };
 function stepFly(dt) {
   if (!fly) return false; fly.t += dt; const u = clamp(fly.t / fly.dur), down = fly.to[5] === 1, e = down ? u * u * (2.500 - 1.500 * u) : 1 - (1 - u) ** 3;
-  fly.now = fly.from.map((a, i) => mixN(a, fly.to[i], e)); const v = down ? clamp((fly.t - fly.dur) / .28) : 1; if (u === 1 && v < 1) fly.now[3] += Math.sin(v * Math.PI) * 16 * (1 - v); // lekkie przysiadnięcie po wylądowaniu
+  fly.now = fly.from.map((a, i) => mixN(a, fly.to[i], e)); const v = down ? clamp((fly.t - fly.dur) / .08) : 1; if (u === 1 && v < 1) fly.now[3] += Math.sin(v * Math.PI) * 10 * (1 - v); // lekkie przysiadnięcie po wylądowaniu
   area = { x: fly.now[0], y: fly.now[1], k: fly.now[2] }; if (u < 1 || v < 1) return true; fly = null; landed(); return true;
 }
 const wake = () => { if (!raf) { last = 0; raf = requestAnimationFrame(frame); } };
@@ -617,7 +619,7 @@ const wake = () => { if (!raf) { last = 0; raf = requestAnimationFrame(frame); }
 function frame(now) {
   raf = 0; const dt = last ? clamp((now - last) / 1000, 0, .033) : 1 / 60, snap = still.matches; last = now; let moving = false;
   // kamera: sprężyna krytycznie tłumiona, więc przejście można przerwać w dowolnej chwili bez szarpnięcia
-  const w = 7.500; for (let i = 0; i < cam.length; i++) {
+  const w = fly ? 14 : 7.500; for (let i = 0; i < cam.length; i++) {
     if (free && i < 2) continue; const d = goal[i] - cam[i];
     if (snap || (Math.abs(d) < UNIT[i] * .003 && Math.abs(vel[i]) < UNIT[i] * .03)) { cam[i] = goal[i]; vel[i] = 0; continue; }
     vel[i] += (d * w * w - 2 * w * vel[i]) * dt; cam[i] += vel[i] * dt; moving = true;
@@ -751,13 +753,13 @@ const stage = cv.parentElement, call = $(".call"), pulled = () => !!(history.sta
 function dress() { root.classList.remove("away"); root.classList.toggle("dock", !full); root.classList.toggle("sheet", full && view !== "start"); call.textContent = full ? "Wróć do opisu" : "Pokaż blok"; measure(); }
 function settle() { aim(view); cam.splice(0, cam.length, ...goal); vel.fill(0); }
 /* opis nie wyskakuje, tylko powoli wyłania się nad opadającym blokiem */
-const appear = (p, wait) => [...p.children].forEach((e, i) => e.animate([{ opacity: 0, transform: "translateY(16px)" }, { opacity: 1, transform: "none" }], { duration: 900, delay: wait + Math.min(i, 5) * 130, easing: "cubic-bezier(.4,0,.3,1)", fill: "backwards" }));
-landed = () => { dress(); if (!full || view !== "start") call.animate(full ? [{ opacity: 0 }, { opacity: 1 }] : [{ opacity: 0, transform: "translateX(-14px)" }, { opacity: 1, transform: "none" }], { duration: 380, easing: EASE }); };
+const appear = (p, wait) => [...p.children].forEach((e, i) => e.animate([{ opacity: 0, transform: "translateY(10px)" }, { opacity: 1, transform: "none" }], { duration: 340, delay: wait + Math.min(i, 4) * 25, easing: "cubic-bezier(.4,0,.3,1)", fill: "backwards" }));
+landed = () => { dress(); if (!full || view !== "start") call.animate(full ? [{ opacity: 0 }, { opacity: 1 }] : [{ opacity: 0, transform: "translateX(-14px)" }, { opacity: 1, transform: "none" }], { duration: 160, easing: EASE }); };
 function sheet(calm) {
   setHover(""); if (!small.matches || calm || still.matches) { fly = null; dress(); if (small.matches) settle(); draw(); wake(); return; }
   const from = fly ? fly.now.slice() : full ? asBar() : asFull(); fly = null;
-  if (full) { dress(); flight(from, asFull(), .75, 0); if (view !== "start") root.classList.add("away"); else appear(panels.start, 260); }
-  else { root.classList.remove("sheet", "dock"); root.classList.add("away"); flight(from, asBar(), .95, .14); appear(panels[view], 420); }
+  if (full) { dress(); flight(from, asFull(), .42, 0); if (view !== "start") root.classList.add("away"); else appear(panels.start, 100); }
+  else { root.classList.remove("sheet", "dock"); root.classList.add("away"); flight(from, asBar(), .42, .02); appear(panels[view], 110); }
   aim(view); wake();
 }
 const pull = () => go(view, false, true, true), putAway = () => history.state && history.state.over ? history.back() : go(view);
@@ -770,7 +772,7 @@ function show(v, focus, on) {
     $$(".ghost").forEach(g => g.remove()); const q = old.getBoundingClientRect(), m = main.getBoundingClientRect(), g = make("div", { className: "ghost " + old.className }); g.setAttribute("aria-hidden", "true"); g.inert = true;
     g.append(...[...old.cloneNode(true).childNodes]); g.style.cssText = `top:${q.top - m.top + (small.matches ? 0 : main.scrollTop)}px;width:${q.width}px;height:${q.height}px;display:grid;gap:1.1rem;align-content:start;padding:${getComputedStyle(old).padding}`;
     $$("[data-t],[data-demo],[data-next],[data-to],[role]", g).forEach(e => { for (const a of ["data-t", "data-demo", "data-next", "data-to", "role"]) e.removeAttribute(a); }); (small.matches && flip && !full ? stage : main).append(g);
-    const a = g.animate([{ opacity: 1, transform: "none" }, { opacity: 0, transform: `translateY(${-dir * 30}px)` }], { duration: 200, easing: "ease-in", fill: "forwards" }); a.onfinish = a.oncancel = () => g.remove();
+    const a = g.animate([{ opacity: 1, transform: "none" }, { opacity: 0, transform: `translateY(${-dir * 30}px)` }], { duration: small.matches && flip ? 90 : 200, easing: small.matches && flip ? "linear" : "ease-in", fill: "forwards" }); a.onfinish = a.oncancel = () => g.remove();
   }
   for (const k in panels) panels[k].hidden = k !== v; const from = view; view = v; if (small.matches) scrollTo(0, 0); else main.scrollTop = 0;
   const flying = small.matches && flip; if (!still.matches && !first && !flying) [...now.children].forEach((e, i) => e.animate([{ opacity: 0, transform: `translateY(${dir * 34}px)` }, { opacity: 1, transform: "none" }], { duration: 480, delay: 120 + Math.min(i, 7) * 55, easing: EASE, fill: "backwards" }));
@@ -896,6 +898,8 @@ make("p", { className: "stats", textContent: "Ta strona liczy odwiedziny w Umami
 /* ---------- start ---------- */
 choose(0, true); show(wanted(), false, pulled());
 document.fonts && document.fonts.load(`700 20px ${FONT}`).then(() => { measure(); draw(); wake(); });
+{ const open = () => { if (!root.classList.contains("wait")) return; root.classList.remove("wait"); if (view === "start" && !still.matches) intro = 0; last = 0; measure(); draw(); wake(); }; // odsłania gotową stronę, gdy czcionka jest już wczytana
+  if (still.matches || !document.fonts) open(); else { Promise.all([400, 700].map(k => document.fonts.load(`${k} 20px ${FONT}`))).then(open, open); setTimeout(open, 500); } }
 const refit = () => { if (fly) return; const w = W, h = HH; measure(); if (w !== W || h !== HH) { if (!free) { aim(view); cam.splice(0, cam.length, ...goal); vel.fill(0); } draw(); wake(); } };
 new ResizeObserver(refit).observe(cv.parentElement); main.addEventListener("scroll", wake, { passive: true }); addEventListener("visibilitychange", () => { last = 0; });
 </script>
