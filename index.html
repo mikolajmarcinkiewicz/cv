@@ -63,6 +63,7 @@ nav button:hover,nav button:focus-visible{background:var(--deep)}
 nav [aria-current]{background:var(--mark);color:var(--on)}
 nav [aria-current]:hover,nav [aria-current]:focus-visible{background:var(--line)}
 nav h3{padding:.25rem .6rem .4rem;font-size:1.0625rem;color:var(--soft);font-weight:400}
+.stats{grid-column:1/-1;font-size:.9375rem;line-height:1.4;color:var(--soft);padding:.8rem .6rem .2rem;border-top:1.5px solid var(--rule);margin-top:.6rem}
 
 /* treść */
 .role{font-size:1.4rem;line-height:1.25;color:var(--mark)}
@@ -154,6 +155,7 @@ pre b{color:var(--mark)}
   .js .stage{inset:0;width:auto;z-index:1;background:var(--bg)}
   .js .stage canvas{touch-action:none}
   .js.sheet .stage,.js.away .stage{z-index:4}
+  .js.away .stage{background:none}.js.away:not(.sheet) .stage{pointer-events:none}.js.away .stage .call{display:none}
   .js.sheet,.js.sheet body{overflow:hidden}
   .js.dock .stage{inset:auto 0 0;height:76px;z-index:3;background:var(--deep);border-top:1.5px solid var(--line)}
   .js.dock .stage canvas{width:calc(var(--pad) + 76px);height:100%;background:var(--bg);border-right:1.5px solid var(--line)}
@@ -167,7 +169,7 @@ pre b{color:var(--mark)}
   .js .cover>*{grid-column:1/-1}
   .js .cover h1{grid-row:1}.js .cover .role{grid-row:2;font-size:clamp(1rem,4.9vw,1.4rem)}.js .cover .btn{padding:.5rem .9rem;font-size:1rem}.js .cover .quiet{padding:0;margin:0;font-size:.9375rem;white-space:nowrap}.js .cover .lead{grid-row:3;font-size:1.0625rem}
   .js .cover .thumb{display:block;grid-row:4;align-self:end;text-align:center}
-  .js .cover :is(.wide,.mail,[data-next]){display:none}
+  .js .cover :is(.wide,.mail){display:none}
   .js .cover .go{grid-column:1;grid-row:5}.js .cover .only{grid-column:2;grid-row:5;justify-self:end}
   html:has(.testbar:not([hidden])) .cover :is(.hint,.go,.only){visibility:hidden}
   header{gap:.3rem}.path:not(:empty),.top{background:rgba(255,255,255,.88)}
@@ -201,7 +203,7 @@ pre b{color:var(--mark)}
   <h1>Mikołaj Marcinkiewicz</h1>
   <p class="role">Konsultant ds.&nbsp;wdrożeń Comarch ERP&nbsp;XL</p>
   <p class="lead">Produkcja, kontrola jakości, MES i&nbsp;APS. Znam system od bazy danych po dodatki, z&nbsp;których korzystają ludzie na hali.</p>
-  <p class="go"><button class="btn" data-next="mes">Zobacz moje dodatki</button><button class="btn alt" data-to="wdrozenia">Kluczowe wdrożenia</button></p>
+  <p class="go"><button class="btn wide" data-next="mes">Zobacz moje dodatki</button><button class="btn alt" data-to="wdrozenia">Kluczowe wdrożenia</button></p>
   <p class="mail"><a href="mailto:mikolajmmam@gmail.com">mikolajmmam@gmail.com</a>, Poznań</p>
   <p class="hint wide">Blok obok to moje CV. Kliknij dowolny element, żeby do niego wejść, i&nbsp;przeciągnij, żeby obrócić całość.</p>
   <p class="hint thumb">Dotknij klocka, żeby wejść do środka. Przeciągnij, żeby obrócić.</p>
@@ -489,6 +491,17 @@ const TOUR = ["start", "mes", "aps", "wms", "usluga", "xl", "sql", "doswiadczeni
 const upOf = v => v === "start" ? "start" : item[v].up;
 const picture = i => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${i.icon}"/></svg>`;
 
+/* ---------- statystyki odwiedzin (Umami, bez ciasteczek). Działają tylko pod publicznym adresem, więc praca na pliku się nie liczy.
+   Własne wejścia wyłącza się raz na danym urządzeniu, otwierając stronę z końcówką ?nie-licz ---------- */
+const STATS = { host: "mikolajmarcinkiewicz.github.io", id: "3b5d5813-edaa-4034-a9bf-8c8bbd02e7fc" };
+const count = (name, data) => { try { window.umami && window.umami.track(name, data); } catch { /* statystyki nigdy nie psują strony */ } };
+if (location.hostname === STATS.host) {
+  try { if (new URLSearchParams(location.search).has("nie-licz")) localStorage.setItem("umami.disabled", "1"); } catch { /* brak dostępu do pamięci przeglądarki */ }
+  const s = make("script", { src: "https://cloud.umami.is/script.js", defer: true }, null, { websiteId: STATS.id, doNotTrack: "true" }); document.head.append(s);
+  let seen = 0, from = document.hidden ? 0 : performance.now(); // czas, gdy karta jest naprawdę widoczna
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) { from = performance.now(); return; } if (from) seen += performance.now() - from; from = 0; count("Czas na stronie", { sekundy: Math.round(seen / 1000) }); });
+}
+
 /* ---------- bryły ---------- */
 const cv = $("#model"), cx = cv.getContext("2d"), FONT = getComputedStyle(document.body).fontFamily, S0 = 1.2247;
 const hex = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)), rgb = c => `rgb(${c[0] | 0},${c[1] | 0},${c[2] | 0})`, mix = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
@@ -543,7 +556,7 @@ const pile = o => (o.id === "jakosc" && byId.zakupy.down) || (o.id === "produkcj
 const bar = $(".testbar"), tell = t => { $("span", bar).textContent = t; }, left = () => RUBBLE.filter(o => o.down).length;
 const lower = o => o.layer === 4 ? [byId[item[o.id].up]] : o.layer === 3 ? RUBBLE.filter(p => p.layer === 2) : [], ready = o => lower(o).every(p => !p.down);
 function crash() {
-  if (test || RUBBLE.some(o => o.f)) return; clearTimeout(bar.timer); touched(); test = { t: 0, hit: false, shake: 0 }; bar.hidden = false; $("button", bar).hidden = true; tell("Test obciążeniowy…"); aim(view); if (still.matches) { boom(); last = 0; } wake();
+  if (test || RUBBLE.some(o => o.f)) return; clearTimeout(bar.timer); touched(); count("Testy obciążeniowe"); test = { t: 0, hit: false, shake: 0 }; bar.hidden = false; $("button", bar).hidden = true; tell("Test obciążeniowy…"); aim(view); if (still.matches) { boom(); last = 0; } wake();
 }
 function boom() {
   test.hit = true; test.shake = 1; RUBBLE.forEach((o, n) => { const s = SPOT[o.id], from = [o.a, o.b, zBase(o), 0]; o.down = true; o.lift = o.vl = 0; if (still.matches) { o.pos = [s[0], s[1], pile(o), s[2]]; return; }
@@ -565,7 +578,7 @@ function rebuild(id) {
   goHome(o); wake();
 }
 const rest = quick => { let n = 0; for (const l of [2, 3, 4]) { const g = RUBBLE.filter(o => o.layer === l && o.down); g.forEach((o, i) => goHome(o, n + i * .05)); if (g.length) n += quick ? .12 : .35; } wake(); };
-function settled() { if (!test) return; const n = left(); if (n) { tell(`Odbudowano ${RUBBLE.length - n} z ${RUBBLE.length}.`); return; } test = null; WEIGHT.pos = null; tell(`Testy zaliczone: ${RUBBLE.length} z ${RUBBLE.length} klocków na miejscu.`); $("button", bar).hidden = true; bar.timer = setTimeout(() => { bar.hidden = true; aim(view); wake(); }, 3200); }
+function settled() { if (!test) return; const n = left(); if (n) { tell(`Odbudowano ${RUBBLE.length - n} z ${RUBBLE.length}.`); return; } count("Blok odbudowany"); test = null; WEIGHT.pos = null; tell(`Testy zaliczone: ${RUBBLE.length} z ${RUBBLE.length} klocków na miejscu.`); $("button", bar).hidden = true; bar.timer = setTimeout(() => { bar.hidden = true; aim(view); wake(); }, 3200); }
 function endTest() { clearTimeout(bar.timer); bar.hidden = true; if (!test) return; test = null; WEIGHT.pos = null; if (left()) rest(true); aim(view); }
 function stepTest(dt) {
   let live = false;
@@ -587,6 +600,18 @@ function measure() {
   }
   const top = 40; area = { x: W / 2, y: top + (HH - top) / 2, k: Math.min(W / 520, (HH - top) / 540) };
 }
+/* telefon: blok opada i w locie staje się przyciskiem na dole (albo odwrotnie). Całość rysuje się w jednym płótnie:
+   [środek x, środek y, skala, górna krawędź karty, szerokość okienka z blokiem, 0 = pełny ekran, 1 = pasek] */
+let fly = null, landed = () => {};
+const DEEP = hex("#f1f8f8");
+const asFull = () => [area.x, area.y, area.k, 0, W + 4, 0];
+function asBar() { const w = innerWidth, h = innerHeight, b = h <= 520 && w > h ? 60 : 76, t = parseFloat(getComputedStyle($("main")).paddingLeft) + 76; return [t / 2, h - (b - 1.500) / 2, (b - 1.500) / 520, h - b, t, 1]; }
+const flight = (from, to, dur, wait) => { fly = { from, to, now: from.slice(), dur, t: -wait }; area = { x: from[0], y: from[1], k: from[2] }; };
+function stepFly(dt) {
+  if (!fly) return false; fly.t += dt; const u = clamp(fly.t / fly.dur), down = fly.to[5] === 1, e = down ? u * u * (2.500 - 1.500 * u) : 1 - (1 - u) ** 3;
+  fly.now = fly.from.map((a, i) => mixN(a, fly.to[i], e)); const v = down ? clamp((fly.t - fly.dur) / .28) : 1; if (u === 1 && v < 1) fly.now[3] += Math.sin(v * Math.PI) * 16 * (1 - v); // lekkie przysiadnięcie po wylądowaniu
+  area = { x: fly.now[0], y: fly.now[1], k: fly.now[2] }; if (u < 1 || v < 1) return true; fly = null; landed(); return true;
+}
 const wake = () => { if (!raf) { last = 0; raf = requestAnimationFrame(frame); } };
 
 function frame(now) {
@@ -601,6 +626,7 @@ function frame(now) {
   if (free && !mode) { cam[0] += spinV * dt; cam[1] = clamp(cam[1] + tiltV * dt, 16, 74); const f = Math.exp(-dt * 4.500); spinV *= f; tiltV *= f; if (snap) spinV = tiltV = 0; glide = Math.abs(spinV) + Math.abs(tiltV) > 1.500; }
   if (intro < 1) { intro = snap ? 1 : Math.min(1, intro + dt / 1.100); if (intro < 1) moving = true; }
   if (stepTest(dt)) glide = true;
+  if (stepFly(dt)) moving = true;
   const swaying = sway && view === "start" && !snap; if (swaying) swayT += dt;
   const areas = view === "wdrozenia" ? $$("[data-areas]")[picked].dataset.areas.split(" ") : null, sel = byId[view];
   const to = (v, g, s) => { if (snap || Math.abs(g - v) < .004) return g; glide = true; return v + (g - v) * (1 - Math.exp(-dt * s)); };
@@ -627,6 +653,7 @@ function draw() {
   const [fa, fb, fz] = cam.slice(7), fx = fa * cs - fb * sn, fy = (fa * sn + fb * cs) * sp - fz * cp;
   const jolt = test && !still.matches ? Math.sin(test.t * 70) * 9 * test.shake : 0, P = (a, b, z) => [area.x + (a * cs - b * sn - fx) * s, area.y + ((a * sn + b * cs) * sp - z * cp - fy) * s + jolt];
   cx.setTransform(d, 0, 0, d, 0, 0); cx.clearRect(0, 0, W, HH); cx.lineJoin = cx.lineCap = "round";
+  if (fly) { const [, , , top, win, bar] = fly.now; cx.fillStyle = rgb(mix(PAPER, DEEP, bar)); cx.fillRect(0, top, W, HH - top); cx.fillStyle = "#fff"; cx.fillRect(0, top, win, HH - top); cx.save(); cx.beginPath(); cx.rect(0, top, win, HH - top); cx.clip(); }
   // od tyłu do przodu; warstwy leżą nad sobą, a słupek usługi stoi obok bloku
   const deep = o => o.a * sn + o.b * cs, rank = o => o.layer === 5 ? (sn > 0 ? 9 : -1) : o.layer, fixed = boxes.filter(o => !o.pos).sort((p, q) => rank(p) - rank(q) || (p.id === "xl" ? -1 : q.id === "xl" ? 1 : 0) || deep(p) - deep(q));
   const near3 = o => (o.pos[0] * sn + o.pos[1] * cs) * cp + o.pos[2] * sp, back = o => { const [a, b, z] = o.pos; return z < 60 && Math.max(Math.abs(a), Math.abs(b)) > 125 && (Math.abs(a) > Math.abs(b) ? a * sn < 0 : b * cs < 0); };
@@ -636,7 +663,7 @@ function draw() {
     o.polys = []; if (o.pos && o.tum) { tumble(o, P, cs, sn, sp, s); continue; } const at0 = o.pos || [o.a, o.b, 0, 0]; const e = 1 - (1 - o.born) ** 3; if (!o.born) continue;
     const z0 = o.pos ? o.pos[2] : zBase(o) + (1 - e) * 130, z1 = z0 + height(o), r = (o.spin + at0[3]) * Math.PI / 180, rc = Math.cos(r), rs = Math.sin(r), hw = o.w / 2, hl = o.l / 2;
     const oa = at0[0], ob = at0[1], at = (u, v) => [oa + u * rc - v * rs, ob + u * rs + v * rc], C = [at(-hw, -hl), at(hw, -hl), at(hw, hl), at(-hw, hl)], T = SKIN[o.skin], fade = c => mix(c, PAPER, o.dim * .64), edge = rgb(mix(mix(LINE, PAPER, o.dim * .55), INK, o.hov * .4));
-    const face = (pts, col) => { cx.beginPath(); pts.forEach((p, i) => i ? cx.lineTo(p[0], p[1]) : cx.moveTo(p[0], p[1])); cx.closePath(); cx.globalAlpha = e; cx.fillStyle = rgb(col); cx.fill(); cx.strokeStyle = edge; cx.lineWidth = (docked() ? .8 : 1.300) + o.hov * .8; cx.stroke(); o.polys.push(pts); };
+    const face = (pts, col) => { cx.beginPath(); pts.forEach((p, i) => i ? cx.lineTo(p[0], p[1]) : cx.moveTo(p[0], p[1])); cx.closePath(); cx.globalAlpha = e; cx.fillStyle = rgb(col); cx.fill(); cx.strokeStyle = edge; cx.lineWidth = (docked() ? .8 : fly ? 1.300 - .5 * fly.now[5] : 1.300) + o.hov * .8; cx.stroke(); o.polys.push(pts); };
     const inkOn = rgb(mix(mix(INK, PAPER, o.on), PAPER, o.dim * .45));
     for (let i = 0; i < 4; i++) { // ściana między narożnikami i, i+1; widać tylko zwrócone do nas
       const A = C[i], B = C[(i + 1) % 4], na = (B[1] - A[1]), nb = -(B[0] - A[0]), len = Math.hypot(na, nb), dd = (na * sn + nb * cs) / len; if (dd <= .01) continue;
@@ -658,6 +685,7 @@ function draw() {
     if (o.id === "usluga" && (view === "usluga" || test && !still.matches && (test.svc === "boot" || test.svc === "on"))) for (let i = 0; i < 4; i++) { const t = (pulse * .45 + i / 4) % 1, p = P(o.a, o.b, z0 + (z1 - z0) * t), q = P(o.a, o.b, z0 + (z1 - z0) * Math.min(1, t + .05)); cx.globalAlpha = Math.sin(t * Math.PI); cx.strokeStyle = "#fff"; cx.lineWidth = 4 * area.k; cx.beginPath(); cx.moveTo(...p); cx.lineTo(...q); cx.stroke(); }
   }
   cx.globalAlpha = 1; const sel = byId[view];
+  if (fly) { const [, , , top, win] = fly.now; cx.restore(); cx.strokeStyle = rgb(LINE); cx.lineWidth = 1.500; cx.beginPath(); cx.moveTo(0, top + .75); cx.lineTo(W, top + .75); cx.moveTo(win - .75, top); cx.lineTo(win - .75, HH); cx.stroke(); }
   if (!small.matches) { const g = cx.createLinearGradient(0, 0, W * .1, 0); g.addColorStop(0, "#000"); g.addColorStop(1, "rgba(0,0,0,0)"); cx.globalCompositeOperation = "destination-out"; cx.fillStyle = g; cx.fillRect(0, 0, W * .1, HH); cx.globalCompositeOperation = "source-over"; } // miękkie przejście bloku w treść
   if (sel && lead > .01 && !small.matches && !mode) { // linia odniesienia jak na rysunku technicznym: od nagłówka do elementu
     const h = $("h2", panel(view))?.getBoundingClientRect(), q = cv.getBoundingClientRect(); if (h && h.bottom > 70 && sel.polys.length) { const y = clamp(h.top - q.top + Math.min(h.height, 40) / 2, 60, HH - 20), c = middle(sel.polys.slice(0, -1).flat().sort((p, q) => p[0] - q[0]).slice(0, 2)), pts = [[0, y], [Math.max(8, c[0] - Math.abs(c[1] - y) * .7), y], c]; let full = 0; for (let i = 1; i < 3; i++) full += Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]);
@@ -719,16 +747,18 @@ const main = $("main"), panels = Object.fromEntries($$("[data-view]").map(e => [
 function panel(v) { return panels[v]; }
 const EASE = "cubic-bezier(.2,.75,.2,1)";
 /* telefon: blok na cały ekran albo pasek z miniaturą. Każde przywołanie to wpis w historii, więc działa zwykłe cofanie. */
-const stage = cv.parentElement, call = $(".call"), pulled = () => !!(history.state && history.state.block); let slide = null;
-function dress() { root.classList.remove("away"); root.classList.toggle("dock", !full); root.classList.toggle("sheet", full && view !== "start"); main.inert = small.matches && full && view !== "start"; call.textContent = full ? "Wróć do opisu" : "Pokaż blok"; measure(); }
+const stage = cv.parentElement, call = $(".call"), pulled = () => !!(history.state && history.state.block); 
+function dress() { root.classList.remove("away"); root.classList.toggle("dock", !full); root.classList.toggle("sheet", full && view !== "start"); call.textContent = full ? "Wróć do opisu" : "Pokaż blok"; measure(); }
 function settle() { aim(view); cam.splice(0, cam.length, ...goal); vel.fill(0); }
+/* opis nie wyskakuje, tylko powoli wyłania się nad opadającym blokiem */
+const appear = (p, wait) => [...p.children].forEach((e, i) => e.animate([{ opacity: 0, transform: "translateY(16px)" }, { opacity: 1, transform: "none" }], { duration: 900, delay: wait + Math.min(i, 5) * 130, easing: "cubic-bezier(.4,0,.3,1)", fill: "backwards" }));
+landed = () => { dress(); if (!full || view !== "start") call.animate(full ? [{ opacity: 0 }, { opacity: 1 }] : [{ opacity: 0, transform: "translateX(-14px)" }, { opacity: 1, transform: "none" }], { duration: 380, easing: EASE }); };
 function sheet(calm) {
-  if (slide) { slide.onfinish = null; slide.cancel(); slide = null; } setHover("");
-  if (!small.matches || calm || still.matches) { dress(); if (small.matches) settle(); draw(); wake(); return; }
-  if (full) { dress(); settle(); cam[0] -= 38; cam[2] *= .8; slide = stage.animate([{ transform: "translateY(100%)" }, { transform: "none" }], { duration: 480, easing: EASE }); slide.onfinish = () => { slide = null; }; wake(); return; }
-  root.classList.remove("sheet"); root.classList.add("away"); main.inert = false; aim(view); wake(); // wybrany klocek rośnie, a blok zjeżdża i odsłania opis
-  slide = stage.animate([{ transform: "none" }, { transform: "translateY(100%)" }], { duration: 420, delay: 170, easing: "cubic-bezier(.5,0,.8,.4)", fill: "forwards" });
-  slide.onfinish = () => { slide.cancel(); dress(); settle(); draw(); wake(); slide = stage.animate([{ transform: "translateY(100%)" }, { transform: "none" }], { duration: 300, easing: EASE }); slide.onfinish = () => { slide = null; }; };
+  setHover(""); if (!small.matches || calm || still.matches) { fly = null; dress(); if (small.matches) settle(); draw(); wake(); return; }
+  const from = fly ? fly.now.slice() : full ? asBar() : asFull(); fly = null;
+  if (full) { dress(); flight(from, asFull(), .75, 0); if (view !== "start") root.classList.add("away"); else appear(panels.start, 260); }
+  else { root.classList.remove("sheet", "dock"); root.classList.add("away"); flight(from, asBar(), .95, .14); appear(panels[view], 420); }
+  aim(view); wake();
 }
 const pull = () => go(view, false, true, true), putAway = () => history.state && history.state.over ? history.back() : go(view);
 call.onclick = () => full ? putAway() : pull(); cv.addEventListener("click", () => docked() && pull());
@@ -743,7 +773,7 @@ function show(v, focus, on) {
     const a = g.animate([{ opacity: 1, transform: "none" }, { opacity: 0, transform: `translateY(${-dir * 30}px)` }], { duration: 200, easing: "ease-in", fill: "forwards" }); a.onfinish = a.oncancel = () => g.remove();
   }
   for (const k in panels) panels[k].hidden = k !== v; const from = view; view = v; if (small.matches) scrollTo(0, 0); else main.scrollTop = 0;
-  if (!still.matches && !first) [...now.children].forEach((e, i) => e.animate([{ opacity: 0, transform: `translateY(${dir * 34}px)` }, { opacity: 1, transform: "none" }], { duration: 480, delay: 120 + Math.min(i, 7) * 55, easing: EASE, fill: "backwards" }));
+  const flying = small.matches && flip; if (!still.matches && !first && !flying) [...now.children].forEach((e, i) => e.animate([{ opacity: 0, transform: `translateY(${dir * 34}px)` }, { opacity: 1, transform: "none" }], { duration: 480, delay: 120 + Math.min(i, 7) * 55, easing: EASE, fill: "backwards" }));
   const o = byId[v]; if (o && o.layer === 4 && !still.matches) o.spinTo = o.spin + 360 - (o.spin % 360); if (from && byId[from]) byId[from].spinTo = Math.round(byId[from].spinTo / 360) * 360;
   $$("button", nav).forEach(b => b.dataset.go === v ? b.setAttribute("aria-current", "page") : b.removeAttribute("aria-current"));
   const up = upOf(v), chain = v === "start" ? [] : up === "start" ? ["start"] : ["start", up]; path.replaceChildren(...chain.flatMap(c => [make("button", { type: "button", textContent: c === "start" ? "Start" : item[c].name, onclick: () => go(c) }), make("i")]), ...(v === "start" ? [] : [make("span", { textContent: item[v].name })]));
@@ -779,7 +809,7 @@ async function copy(text) {
   const back = document.activeElement, t = make("textarea", { value: text, readOnly: true }, document.body); t.style.cssText = "position:fixed;top:0;opacity:0"; t.select(); let ok = false; try { ok = document.execCommand("copy"); } catch { ok = false; } t.remove(); back && back.focus({ preventScroll: true }); return ok;
 }
 document.addEventListener("click", async e => {
-  const a = e.target.closest("a[href^=mailto]"); if (!a || toast.contains(a) || e.ctrlKey || e.metaKey || e.shiftKey) return; e.preventDefault(); const mail = a.getAttribute("href").slice(7), ok = await copy(mail);
+  const a = e.target.closest("a[href^=mailto]"); if (!a || toast.contains(a) || e.ctrlKey || e.metaKey || e.shiftKey) return; e.preventDefault(); const mail = a.getAttribute("href").slice(7), ok = await copy(mail); count("Skopiowany e-mail");
   toast.getAnimations().forEach(x => x.cancel()); toast.hidden = false; toast.replaceChildren(make("b", { textContent: ok ? "Zapisano w schowku" : "Nie udało się skopiować, oto adres:" }), make("span", { textContent: mail }), make("a", { href: a.href, textContent: "Otwórz pocztę" }));
   if (!still.matches) toast.animate(SIDE, { duration: 420, easing: EASE }); later();
 });
@@ -857,10 +887,16 @@ const demo = n => $(`[data-demo=${n}]`), shake = e => { e.classList.remove("shak
   pickKind(0, true);
 }
 
+{ // który przykład ktoś uruchomił: raz na wizytę, bez wpisywanych wartości
+  const used = new Set(), mark = e => { const d = e.target.closest("[data-demo]"), n = d && e.target.closest("button,input") && d.dataset.demo; if (n && !used.has(n)) { used.add(n); count("Uruchomiony przykład", { przyklad: n }); } };
+  main.addEventListener("click", mark); main.addEventListener("input", mark);
+}
+make("p", { className: "stats", textContent: "Ta strona liczy odwiedziny w Umami, bez ciasteczek: otwarte sekcje, czas, przybliżoną lokalizację, urządzenie i skąd ktoś wszedł. Pomaga mi to sprawdzić, czy CV działa." }, nav);
+
 /* ---------- start ---------- */
 choose(0, true); show(wanted(), false, pulled());
 document.fonts && document.fonts.load(`700 20px ${FONT}`).then(() => { measure(); draw(); wake(); });
-const refit = () => { const w = W, h = HH; measure(); if (w !== W || h !== HH) { if (!free) { aim(view); cam.splice(0, cam.length, ...goal); vel.fill(0); } draw(); wake(); } };
+const refit = () => { if (fly) return; const w = W, h = HH; measure(); if (w !== W || h !== HH) { if (!free) { aim(view); cam.splice(0, cam.length, ...goal); vel.fill(0); } draw(); wake(); } };
 new ResizeObserver(refit).observe(cv.parentElement); main.addEventListener("scroll", wake, { passive: true }); addEventListener("visibilitychange", () => { last = 0; });
 </script>
 </body>
