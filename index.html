@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Mikołaj Marcinkiewicz, konsultant Comarch ERP XL</title>
+<meta name="description" content="Interaktywne CV: konsultant ds. wdrożeń Comarch ERP XL, produkcja, kontrola jakości, MES i APS.">
+<style>
+:root{--ink:#17262b;--soft:#4b5f65;--teal:#0b7780;--line:#0a5b62;--t1:#ddf0f0;--t2:#8cc5c8;--t3:#4fa3a8;--rule:#cfdfe0;color-scheme:light}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#fff;color:var(--ink);font:1.125rem/1.55 Corbel,"Avenir Next","Segoe UI",system-ui,sans-serif;font-variant-numeric:lining-nums}
+h1,h2,h3,p,ul,dl,dd{margin:0}
+a{color:var(--teal);text-underline-offset:.2em}
+:focus-visible{outline:3px solid var(--teal);outline-offset:3px;border-radius:3px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 clamp(20px,4vw,48px)}
+.scene{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:clamp(24px,5vw,72px)}
+.stage{position:sticky;top:0;height:100vh;height:100svh;display:grid;grid-template:minmax(0,1fr)/minmax(0,1fr);place-items:center}
+.stage svg{width:100%;height:92%;display:block;overflow:visible}
+.step{min-height:92vh;display:flex;flex-direction:column;justify-content:center;gap:1.1rem;padding:6vh 0}
+.hero{min-height:100vh;min-height:100svh}
+h1{font-size:clamp(2.9rem,6vw,5rem);line-height:.98;letter-spacing:-.02em}
+h2{font-size:clamp(1.8rem,3.2vw,2.6rem);line-height:1.1;letter-spacing:-.01em;color:var(--teal)}
+h3{font-size:1.35rem;line-height:1.25}
+.role{font-size:1.45rem;font-weight:700;color:var(--teal);line-height:1.25}
+.lead{font-size:1.25rem;max-width:34em}
+.step p,.step li{max-width:36em}
+ul{padding:0;list-style:none;display:grid;gap:.6rem}
+li{padding-left:1.4rem;position:relative}
+li::before{content:"";position:absolute;left:0;top:.52em;width:.7em;height:.42em;background:var(--teal);clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)}
+.hint{color:var(--soft);font-size:1rem}
+button{font:inherit;color:inherit;cursor:pointer}
+.pick{display:grid;gap:.5rem;grid-template-columns:1fr 1fr}
+.pick button,.addons button{background:#fff;border:1.5px solid var(--rule);border-radius:4px;padding:.65rem .9rem;text-align:left;line-height:1.25;transition:background .2s,border-color .2s}
+.pick button:hover,.addons button:hover{border-color:var(--teal)}
+.pick button[aria-pressed=true],.addons button[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+.addons{display:grid;gap:.5rem;max-width:36em}
+.project{display:grid;gap:.8rem}
+.js .project[hidden]{display:none}
+.project .areas{color:var(--teal);font-weight:700}
+/* model */
+.f{stroke:var(--line);stroke-width:1.4;stroke-linejoin:round;transition:fill .35s,stroke .35s}
+.top{fill:var(--t1)}.left{fill:var(--t2)}.right{fill:var(--t3)}
+.lite .top{fill:#fff}
+.grid{stroke:var(--line);stroke-width:1;fill:none}
+.guide{stroke:var(--teal);stroke-width:1.2;stroke-dasharray:5 5;fill:none}
+.layer,.part{transition:opacity .35s}
+.part>g,.cube>g{transition:transform .35s cubic-bezier(.2,.8,.3,1)}
+.layer{cursor:pointer}
+svg text{font-weight:700;fill:var(--ink);pointer-events:none;transition:fill .35s}
+.dim .top,.off .top{fill:#f8fbfb}.dim .left,.off .left{fill:#e7f1f1}.dim .right,.off .right{fill:#d9e7e8}
+.dim .f,.off .f,.dim .grid{stroke:#b9cfd1}
+.on .f{stroke:var(--line)}
+.on .top{fill:var(--teal)}.on .left{fill:#085860}.on .right{fill:#06454b}
+svg .dim text,svg .off text{fill:#8ea5a8}
+svg .on text{fill:#fff}
+.on>g{transform:translateY(-16px)}
+/* reszta */
+.rest{border-top:2px solid var(--ink);padding:clamp(48px,9vh,96px) 0;display:grid;gap:clamp(40px,7vh,72px)}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.4fr);gap:1rem clamp(24px,5vw,72px)}
+.row h2{font-size:1.7rem}
+.row>div{display:grid;gap:1rem}
+.when{color:var(--soft)}
+dl{display:grid;grid-template-columns:max-content 1fr;gap:.55rem 1.6rem}
+dt{font-weight:700}
+footer{border-top:1px solid var(--rule);padding:2.2rem 0 3.5rem;font-size:1.25rem}
+@media (max-width:820px){
+  body{font-size:1.0625rem}
+  .scene{grid-template-columns:minmax(0,1fr);gap:0}
+  .stage{order:-1;height:44vh;height:44svh;background:#fff;border-bottom:1px solid var(--rule);z-index:1;margin:0 calc(-1*clamp(20px,4vw,48px))}
+  .stage svg{height:94%}
+  .hero{min-height:56vh;min-height:56svh;justify-content:flex-start;padding-top:1.6rem}
+  .step{scroll-margin-top:44vh;scroll-margin-top:44svh;min-height:70vh;justify-content:flex-start;padding:2.4rem 0 9vh}
+  .row{grid-template-columns:minmax(0,1fr)}
+  dl{grid-template-columns:minmax(0,1fr);gap:.1rem}dd{margin-bottom:.7rem}
+}
+@media (max-width:420px){.pick{grid-template-columns:minmax(0,1fr)}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+@media print{.stage{display:none}.scene{display:block}.step,.hero{min-height:0;padding:1rem 0}.js .project[hidden]{display:grid}.pick,.hint{display:none}}
+</style>
+</head>
+<body>
+<main class="wrap">
+<div class="scene">
+  <div class="flow">
+    <section class="step hero" data-step="hero">
+      <h1>Mikołaj Marcinkiewicz</h1>
+      <p class="role">Konsultant ds.&nbsp;wdrożeń Comarch ERP&nbsp;XL</p>
+      <p class="lead">Produkcja, kontrola jakości, MES i&nbsp;APS. Znam system od bazy danych po dodatki, z&nbsp;których korzystają ludzie na hali.</p>
+      <p><a href="mailto:mikolajmmam@gmail.com">mikolajmmam@gmail.com</a>, Poznań</p>
+      <p class="hint">Przewiń, żeby rozłożyć system na warstwy.</p>
+    </section>
+
+    <section class="step" data-step="0" id="sql">
+      <h2>MS SQL: dane</h2>
+      <p>Na bazie Comarch ERP&nbsp;XL przygotowuję raporty, widoki, procedury składowane i&nbsp;triggery.</p>
+      <ul>
+        <li>Migracja ok.&nbsp;40&nbsp;000 technologii produkcyjnych w&nbsp;jednym wdrożeniu.</li>
+        <li>Skrypty Python do migracji danych.</li>
+        <li>Wydruki w&nbsp;Sprint i&nbsp;Crystal Reports.</li>
+      </ul>
+    </section>
+
+    <section class="step" data-step="1" id="erp">
+      <h2>Comarch ERP XL: procesy</h2>
+      <p>Prowadzę klienta od analizy przedwdrożeniowej i&nbsp;projektu procesów, przez migracje danych, po szkolenia użytkowników.</p>
+      <ul>
+        <li>Udział w&nbsp;6&nbsp;wdrożeniach w&nbsp;firmach od ok.&nbsp;20 do 500&nbsp;osób. Obecnie prowadzę 3&nbsp;kolejne.</li>
+        <li>Często jako główny konsultant produkcji, zakupów i&nbsp;sprzedaży.</li>
+        <li>Komplet certyfikatów na poziomie profesjonalista: Produkcja, Techniczny, Sprzedaż, Księgowość.</li>
+      </ul>
+    </section>
+
+    <section class="step" data-step="2" id="hala">
+      <h2>MES, APS, WMS: hala, plan i&nbsp;magazyn</h2>
+      <ul>
+        <li><strong>MES:</strong> dostosowanie do wymagań IATF i&nbsp;ISO, pełne traceability partii i&nbsp;numerów seryjnych powiązanych z&nbsp;kontrolą jakości.</li>
+        <li><strong>APS:</strong> prowadzę wewnętrzny projekt rozwoju kompetencji w&nbsp;planowaniu produkcji, z&nbsp;aplikacją opartą na widokach danych ERP&nbsp;XL.</li>
+        <li><strong>WMS:</strong> udział w&nbsp;uruchomieniu u&nbsp;producenta z&nbsp;branży metalurgicznej.</li>
+      </ul>
+    </section>
+
+    <section class="step" data-step="3" id="dodatki">
+      <h2>Dodatki: własne rozszerzenia MES</h2>
+      <p>Ok.&nbsp;15&nbsp;dodatków JavaScript do Comarch MES. Zaprojektowałem je i&nbsp;stworzyłem z&nbsp;Claude Code, bez angażowania programisty. Na przykład:</p>
+      <div class="addons" id="addons"></div>
+      <noscript><ul><li>Traceability</li><li>Dodatkowe informacje w widokach</li><li>Blokada operacji, jeśli poprzednia nie została wykonana w wymaganej ilości</li></ul></noscript>
+    </section>
+
+    <section class="step" data-step="projects" id="wdrozenia">
+      <h2>Kluczowe wdrożenia</h2>
+      <p class="hint" id="pick-hint">Wybierz wdrożenie. Model pokaże obszary, za które odpowiadałem.</p>
+      <div class="pick" id="pick" role="group" aria-labelledby="pick-hint"></div>
+      <div id="projects" aria-live="polite">
+        <article class="project" data-areas="produkcja jakosc aps mes">
+          <h3>Lakiernia proszkowa</h3><p class="areas">Główny konsultant: produkcja, kontrola jakości, APS, MES</p>
+          <ul><li>Usługi na materiale powierzonym. Pełna analiza przedwdrożeniowa produkcji, kontroli jakości, APS i&nbsp;MES.</li>
+          <li>Dostosowanie Comarch MES do wymagań IATF i&nbsp;ISO własnymi dodatkami JavaScript.</li>
+          <li>Pełne traceability: partie i&nbsp;numery seryjne powiązane z&nbsp;wynikami kontroli jakości.</li></ul></article>
+        <article class="project" data-areas="produkcja">
+          <h3>Producent mebli</h3><p class="areas">Konsultant obszaru produkcji</p>
+          <ul><li>Odpowiedzialność za cały obszar produkcji w&nbsp;Comarch ERP&nbsp;XL.</li>
+          <li>Technologie dla dwóch modeli produkcji: liniowej i&nbsp;gniazdowej.</li>
+          <li>Dodatek do planowania produkcji, który urealnił harmonogram: fabryka zyskała wiarygodną informację, co i&nbsp;kiedy zostanie wykonane.</li></ul></article>
+        <article class="project" data-areas="zakupy sprzedaz produkcja wms">
+          <h3>Producent z&nbsp;branży metalurgicznej</h3><p class="areas">Główny konsultant: zakupy, sprzedaż, produkcja, WMS</p>
+          <ul><li>Szkolenia z&nbsp;zakupów i&nbsp;sprzedaży, technologii oraz zleceń produkcyjnych.</li>
+          <li>Udział w&nbsp;uruchomieniu Comarch WMS.</li>
+          <li>Migracja technologii produkcyjnych do Comarch ERP&nbsp;XL.</li></ul></article>
+        <article class="project" data-areas="zakupy sprzedaz produkcja">
+          <h3>Producent i&nbsp;hurtownia ogrodnicza</h3><p class="areas">Główny konsultant: zakupy, sprzedaż, produkcja</p>
+          <ul><li>Zaprojektowanie procesów zakupu, sprzedaży i&nbsp;produkcji w&nbsp;Comarch ERP&nbsp;XL.</li>
+          <li>Opisy narzędzi dodatkowych, konsultacje z&nbsp;programistami przy tworzeniu dodatków i&nbsp;ich testowanie.</li>
+          <li>Szkolenia z&nbsp;dokumentów zakupowych i&nbsp;sprzedażowych, tworzenia technologii oraz planowania, realizacji i&nbsp;rozliczania zleceń.</li></ul></article>
+      </div>
+    </section>
+  </div>
+  <div class="stage"><svg id="model" role="img" aria-label="Model systemu w czterech warstwach, od dołu: MS SQL, Comarch ERP XL, MES z APS i WMS, dodatki."></svg></div>
+</div>
+
+<div class="rest">
+  <section class="row"><h2>Doświadczenie</h2><div>
+    <div><h3>Konsultant ds.&nbsp;wdrożeń, GRAPHCOM Sp.&nbsp;z&nbsp;o.o.</h3><p class="when">08.2022 – obecnie, Poznań. Partner wdrożeniowy Comarch ERP&nbsp;XL, początkowo jako stażysta.</p></div>
+    <ul>
+      <li>Współpraca z&nbsp;programistami przy projektowaniu dodatków, ich dokumentowanie i&nbsp;testowanie.</li>
+      <li>Szkolenia użytkowników, od kilkuosobowych zespołów do grup ok.&nbsp;30&nbsp;osób.</li>
+      <li>4&nbsp;prezentacje Comarch ERP&nbsp;XL u&nbsp;nowych klientów, wszystkie zakończone podpisaniem umowy.</li>
+      <li>Obsługa serwisowa klientów po wdrożeniu.</li>
+    </ul></div></section>
+  <section class="row"><h2>Umiejętności</h2><dl>
+    <dt>Jakość</dt><dd>traceability, partie, numery seryjne, kontrola jakości, wymagania IATF i&nbsp;ISO</dd>
+    <dt>Wdrożenia</dt><dd>analiza przedwdrożeniowa, projektowanie procesów, migracje danych, specyfikacje i&nbsp;testy dodatków, szkolenia</dd>
+    <dt>Strony WWW</dt><dd>tworzenie stron w&nbsp;JavaScript</dd>
+    <dt>Narzędzia AI</dt><dd>AI literacy, czyli świadome i&nbsp;sprawne korzystanie z&nbsp;AI, wdrażanie Claude w&nbsp;pracy zespołu (projekty, skille), budowa narzędzi wspierających wdrożenia</dd>
+    <dt>Metodyki</dt><dd>modelowanie procesów w&nbsp;BPMN&nbsp;2.0, Waterfall, Agile</dd>
+    <dt>Języki</dt><dd>polski (ojczysty), angielski (C1)</dd></dl></section>
+  <section class="row"><h2>Wykształcenie</h2><div><p><strong>Technik budownictwa, matura 2019</strong><br>Wykształcenie średnie, Technikum w&nbsp;Zespole Szkół Zawodowych w&nbsp;Wolsztynie</p></div></section>
+</div>
+</main>
+<footer><div class="wrap">Napisz do mnie: <a href="mailto:mikolajmmam@gmail.com">mikolajmmam@gmail.com</a></div></footer>
+
+<script>
+/* ===== DODATKI: dopisz tu kolejne (do 15). Każdy wpis to jedna kostka w modelu. ===== */
+const ADDONS = [
+  "Traceability",
+  "Dodatkowe informacje w widokach",
+  "Blokada operacji, jeśli poprzednia nie została wykonana w wymaganej ilości"
+];
+
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+document.documentElement.classList.add("js");
+const NS = "http://www.w3.org/2000/svg", C = Math.cos(Math.PI / 6), S = 240;
+const el = (n, a = {}, p) => { const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, a[k]); p && p.append(e); return e; };
+const P = (a, b, z) => [(a - b) * C, (a + b) / 2 - z], pts = q => q.map(v => P(...v).map(n => n.toFixed(2)).join()).join(" ");
+function block(p, a, b, w, l, z, h) {
+  el("polygon", { class: "f left", points: pts([[a, b + l, z], [a + w, b + l, z], [a + w, b + l, z + h], [a, b + l, z + h]]) }, p);
+  el("polygon", { class: "f right", points: pts([[a + w, b, z], [a + w, b + l, z], [a + w, b + l, z + h], [a + w, b, z + h]]) }, p);
+  el("polygon", { class: "f top", points: pts([[a, b, z + h], [a + w, b, z + h], [a + w, b + l, z + h], [a, b + l, z + h]]) }, p);
+}
+function label(p, s, a, b, z, size, face) { // napis położony na ściance bryły
+  const [x, y] = P(a, b, z), m = { left: [C, .5, 0, 1], right: [C, -.5, 0, 1] }[face] || [C, .5, -C, .5];
+  const t = el("text", { transform: `matrix(${m} ${x} ${y})`, "font-size": size, "text-anchor": face === "left" ? "start" : "middle", "dominant-baseline": "central" }, p); t.textContent = s;
+}
+const svg = $("#model"), world = el("g", {}, svg), guides = el("path", { class: "guide" }, world);
+const layers = [0, 1, 2, 3].map(i => el("g", { class: "layer", "data-i": i }, world)), Z = [0, 32, 70, 112], parts = {};
+block(layers[0], 0, 0, S, S, 0, 32);
+let d = ""; const seg = (p, q) => { d += `M${P(...p)}L${P(...q)}`; };
+for (let i = 1; i < 6; i++) seg([0, S * i / 6, 32], [S, S * i / 6, 32]);
+for (let i = 1; i < 4; i++) seg([S * i / 4, 0, 32], [S * i / 4, S, 32]);
+el("path", { class: "grid", d }, layers[0]); label(layers[0], "MS SQL", 14, S, 16, 21, "left");
+block(layers[1], 0, 0, S, S, 32, 26); label(layers[1], "Comarch ERP XL", 14, S, 45, 19, "left");
+const part = (i, id, a, b, w, l, z, h, name, size) => { const o = el("g", { class: "part lite" }, layers[i]), g = el("g", {}, o); block(g, a, b, w, l, z, h); i === 2 ? label(g, name, a + w, b + l / 2, z + h / 2, size, "right") : label(g, name, a + w / 2, b + l / 2, z + h, size); parts[id] = o; };
+part(1, "zakupy", 14, 14, 98, 98, 58, 12, "Zakupy", 21); part(1, "sprzedaz", 128, 14, 98, 98, 58, 12, "Sprzedaż", 21);
+part(1, "jakosc", 14, 128, 98, 98, 58, 12, "Jakość", 21); part(1, "produkcja", 128, 128, 98, 98, 58, 12, "Produkcja", 21);
+["wms", "aps", "mes"].forEach((id, i) => { part(2, id, 0, i * 86, S, 68, 70, 42, id.toUpperCase(), 24); parts[id].classList.remove("lite"); });
+const cubes = [];
+for (let j = 0; j < 3; j++) for (let i = 0; i < 5; i++) { const o = el("g", { class: "cube part lite" }, layers[3]); block(el("g", {}, o), 9 + i * 48, 19 + j * 86, 30, 30, 112, 30); cubes.push(o); }
+const named = [12, 8, 4, 10, 14, 6, 2, 11, 13, 5, 7, 9, 0, 1, 3]; // kolejność przypisywania kostek do wpisów
+
+const still = matchMedia("(prefers-reduced-motion:reduce)"), small = matchMedia("(max-width:820px)");
+/* wysokość warstw (0-1) w każdym kroku: model otwiera się nad omawianą warstwą */
+const OPEN = { hero: [0, .33, .67, 1], 0: [0, .76, .88, 1], 1: [0, .04, .92, 1], 2: [0, .12, .24, 1], 3: [0, .2, .4, 1], projects: [0, .04, .92, 1] };
+let cur = null, goal = [0, 0, 0, 0], mode = "hero", project = 0, addon = null, raf = 0;
+function draw() {
+  const R = small.matches ? 240 : 288, z = cur.map(v => v * R), full = R + 142 + S;
+  svg.setAttribute("viewBox", `${-S * C - 14} ${-R - 142 - 22} ${2 * S * C + 28} ${full + 32}`);
+  world.setAttribute("transform", `translate(0 ${-(R - z[3]) / 2})`);
+  layers.forEach((l, i) => l.setAttribute("transform", `translate(0 ${-z[i]})`));
+  guides.setAttribute("d", cur[3] < .05 ? "" : [[0, S], [S, 0]].map(([a, b]) => { const [x, y] = P(a, b, 32); return `M${x},${y}V${y - 80 - z[3]}`; }).join(""));
+}
+function tick() {
+  raf = 0; let move = false;
+  cur = !cur || still.matches ? goal.slice() : cur.map((v, i) => { const e = goal[i] - v; if (Math.abs(e) < .002) return goal[i]; move = true; return v + e * .16; });
+  draw(); if (move) kick();
+}
+const kick = () => { raf || (raf = requestAnimationFrame(tick)); };
+function paint() {
+  const areas = mode === "projects" ? $$(".project")[project].dataset.areas.split(" ") : null;
+  layers.forEach((l, i) => l.classList.toggle("dim", areas ? i === 0 || i === 3 : mode !== "hero" && +mode !== i));
+  for (const id in parts) { parts[id].classList.toggle("on", !!areas && areas.includes(id)); parts[id].classList.toggle("off", !!areas && !areas.includes(id)); }
+  cubes.forEach((c, i) => c.classList.toggle("on", mode === "3" && addon !== null && named[addon] === i));
+}
+const steps = $$("[data-step]");
+function read() {
+  const h = innerHeight, line = small.matches ? h * .68 : h * .5;
+  const now = steps.filter(s => s.getBoundingClientRect().top <= line).pop() || steps[0];
+  if (now.dataset.step !== mode) { mode = now.dataset.step; paint(); }
+  const f = mode === "hero" ? Math.min(1, Math.max(0, scrollY / (h * .55))) : 1;
+  goal = OPEN[mode].map(v => v * f); kick();
+}
+ADDONS.slice(0, 15).forEach((s, i) => { const b = document.createElement("button"); b.type = "button"; b.textContent = s; b.setAttribute("aria-pressed", "false"); b.onclick = () => pickAddon(addon === i ? null : i); $("#addons").append(b); });
+function pickAddon(i) { addon = i; $$("#addons button").forEach((b, k) => b.setAttribute("aria-pressed", k === i)); paint(); }
+$$(".project").forEach((p, i) => { const b = document.createElement("button"); b.type = "button"; b.textContent = $("h3", p).textContent; b.onclick = () => pickProject(i); $("#pick").append(b); });
+function pickProject(i) { project = i; $$(".project").forEach((p, k) => p.hidden = k !== i); $$("#pick button").forEach((b, k) => b.setAttribute("aria-pressed", k === i)); paint(); }
+layers.forEach((l, i) => l.addEventListener("click", e => {
+  const c = cubes.indexOf(e.target.closest(".cube")), n = named.indexOf(c);
+  if (mode === "3" && c >= 0) { if (n < ADDONS.length) pickAddon(n); return; }
+  $(`[data-step="${i}"]`).scrollIntoView({ block: "start" });
+}));
+pickProject(0); read(); addEventListener("scroll", read, { passive: true }); addEventListener("resize", () => { read(); cur && draw(); });
+</script>
+</body>
+</html>
