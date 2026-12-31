@@ -43,9 +43,9 @@ header>*{pointer-events:auto}
 .path button{min-height:44px;text-decoration:underline;text-decoration-color:var(--rule);text-decoration-thickness:2px;text-underline-offset:.3em;transition:text-decoration-color .2s}
 .path button:hover,.top:hover{text-decoration-color:var(--mark)}
 .path i{width:.8rem;height:2px;background:var(--rule);flex:none}
-.path span{color:var(--soft);font-weight:400;overflow:hidden;text-overflow:ellipsis}
+.path>span{color:var(--soft);font-weight:400;overflow:hidden;text-overflow:ellipsis}
 .top{min-height:44px;display:inline-flex;align-items:center;font-weight:700;text-decoration:underline;text-decoration-color:var(--rule);text-decoration-thickness:2px;text-underline-offset:.3em}
-.stage,.call,.thumb{display:none}
+.stage,.call,.thumb,html:not(.js) #jezyk,#jezyk .short{display:none}
 main{padding:2rem var(--pad)}
 [data-view]{display:grid;gap:1.1rem;align-content:start;margin-bottom:4rem}
 .js main{position:fixed;left:0;top:var(--top);bottom:0;width:calc(var(--pad) + min(37vw,600px) + 16px);padding:0 16px 0 var(--pad);overflow:hidden auto;scrollbar-width:thin;scrollbar-color:var(--rule) transparent;z-index:2;display:flex}
@@ -174,6 +174,7 @@ pre b{color:var(--mark)}
   .js .cover :is(.wide,.mail){display:none}
   .js .cover .go{grid-column:1;grid-row:5}.js .cover .only{grid-column:2;grid-row:5;justify-self:end}
   html:has(.testbar:not([hidden])) .cover :is(.hint,.go,.only){visibility:hidden}
+  #jezyk .full{display:none}#jezyk .short{display:inline}#jezyk{min-width:44px;justify-content:center}
   header{gap:.3rem}.path:not(:empty),.top{background:rgba(255,255,255,.88)}
   h1{font-size:clamp(2.6rem,11.5vw,4.4rem)}
   h2{font-size:clamp(1.7rem,7vw,2.6rem)}
@@ -197,7 +198,7 @@ pre b{color:var(--mark)}
 </style>
 </head>
 <body>
-<header><div class="path"></div><button type="button" class="top" id="spis" aria-expanded="false" aria-controls="lista">Spis</button><a class="top" href="mailto:mikolajmmam@gmail.com">E-mail</a></header>
+<header><div class="path"></div><button type="button" class="top" id="jezyk" lang="en"></button><button type="button" class="top" id="spis" aria-expanded="false" aria-controls="lista">Spis</button><a class="top" href="mailto:mikolajmmam@gmail.com">E-mail</a></header>
 <nav id="lista" aria-label="Wszystkie elementy"></nav>
 <div class="stage"><canvas id="model" role="img" aria-label="Obracany blok, który jest nawigacją po CV. Od dołu: doświadczenie, MS SQL, Comarch ERP XL, MES, APS i WMS, a na górze dodatki. Te same elementy są w spisie."></canvas><div class="testbar" hidden><span role="status"></span><button type="button" class="btn">Odbuduj resztę</button></div><button type="button" class="call">Pokaż blok</button></div>
 <main>
@@ -249,7 +250,7 @@ pre b{color:var(--mark)}
 
 <article data-view="spc">
   <h2>Analiza SPC</h2>
-  <p data-opis>Nowa strona w&nbsp;MES, która pokazuje, czy proces jest stabilny. Z&nbsp;protokołów kontroli liczy Cp, Cpk, Pp i&nbsp;Ppk, rysuje karty kontrolne i&nbsp;histogram. Wynik można filtrować po detalu, okresie i&nbsp;partii, a&nbsp;potem wyeksportować do CSV lub PDF.</p>
+  <p data-opis>Nowa strona w&nbsp;MES, która pokazuje, czy proces jest stabilny i&nbsp;zdolny. Z&nbsp;protokołów kontroli liczy Cp, Cpk, Pp i&nbsp;Ppk, rysuje karty kontrolne i&nbsp;histogram. Wynik można filtrować według detalu, okresu i&nbsp;partii, a&nbsp;potem wyeksportować do CSV lub PDF.</p>
   <div class="board" data-demo="spc" data-min="60" data-max="100"><svg class="chart" viewBox="0 0 480 170" role="img" aria-label="Karta kontrolna pomiarów"></svg>
     <div class="kpi"><span>Cpk<br><b data-t="cpk"></b></span><span>Ppk<br><b data-t="ppk"></b></span></div><p role="status"></p>
     <p class="go"><button class="btn" data-t="dodaj">Dodaj pomiar</button><button class="btn alt" data-t="dryf">Rozreguluj linię</button></p><p class="note">Pomiary wymyślone, wzory prawdziwe.</p></div>
@@ -269,7 +270,7 @@ pre b{color:var(--mark)}
 
 <article data-view="kalibracja">
   <h2>Kalibracja urządzeń</h2>
-  <div data-opis><p>Na kalibracji operator skanuje lub wybiera numer fabryczny urządzenia. Lista pokazuje tylko numery z&nbsp;tego zlecenia, które nie były jeszcze kalibrowane.</p>
+  <div data-opis><p>Podczas kalibracji operator skanuje lub wybiera numer fabryczny urządzenia. Lista pokazuje tylko numery z&nbsp;tego zlecenia, które nie były jeszcze kalibrowane.</p>
   <p>W&nbsp;tym samym oknie uzupełnia parametry. Numer trafia potem na wyrób w&nbsp;Comarch ERP&nbsp;XL.</p></div>
 </article>
 
@@ -321,7 +322,7 @@ pre b{color:var(--mark)}
 <article data-view="usluga">
   <h2>Usługa w&nbsp;C#: most między MES a&nbsp;ERP</h2>
   <p data-opis>Dodatki potrzebują danych, których MES sam nie udostępnia. Usługa w&nbsp;.NET pobiera je z&nbsp;bazy Comarch ERP&nbsp;XL, na przykład marszruty, normy i&nbsp;dane do SPC. Nowe zapytanie dodaje się jako plik SQL, bez kompilacji i&nbsp;restartu.</p>
-  <p>Rozwiązania w&nbsp;C# tworzę z&nbsp;pomocą AI i&nbsp;działają produkcyjnie.</p>
+  <p>Rozwiązania w&nbsp;C#, które tworzę z&nbsp;pomocą AI, działają produkcyjnie.</p>
   <p class="go"><button class="btn" data-next="xl">Dalej: Comarch ERP&nbsp;XL</button></p>
 </article>
 
@@ -348,7 +349,7 @@ pre b{color:var(--mark)}
 
 <article data-view="jakosc">
   <h2>Jakość</h2>
-  <ul><li>Pełne traceability: partie i&nbsp;numery seryjne powiązane z&nbsp;wynikami kontroli jakości.</li><li>Triggery, które przepisują na protokół normę właściwą dla detalu zamiast słownikowej.</li><li>Numer seryjny wpisany w&nbsp;MES trafia do właściwego pola w&nbsp;ERP.</li><li>Wymagania IATF i&nbsp;ISO.</li></ul>
+  <ul><li>Pełne traceability: partie i&nbsp;numery seryjne powiązane z&nbsp;wynikami kontroli jakości.</li><li>Triggery, które przepisują na protokół normę właściwą dla detalu zamiast słownikowej.</li><li>Numer seryjny wpisany w&nbsp;MES trafia do właściwego pola w&nbsp;ERP.</li><li>Dostosowanie MES do wymagań IATF i&nbsp;ISO.</li></ul>
 </article>
 
 <article data-view="produkcja">
@@ -425,7 +426,7 @@ WHERE sztuka = '003';</pre>
 
 <article data-view="doswiadczenie">
   <h2>Doświadczenie</h2>
-  <div><h3>Konsultant ds.&nbsp;wdrożeń, GRAPHCOM Sp.&nbsp;z&nbsp;o.o.</h3><p class="when">08.2022 – obecnie, Poznań. Partner wdrożeniowy Comarch ERP&nbsp;XL, początkowo jako stażysta.</p></div>
+  <div><h3>Konsultant ds.&nbsp;wdrożeń, GRAPHCOM Sp.&nbsp;z&nbsp;o.o.</h3><p class="when">08.2022 – obecnie, Poznań. Partner wdrożeniowy Comarch ERP&nbsp;XL. Zaczynałem jako stażysta.</p></div>
   <ul>
     <li>Projektowanie dodatków z&nbsp;programistami, ich dokumentowanie i&nbsp;testowanie.</li>
     <li>Szkolenia użytkowników, od kilkuosobowych zespołów do grup ok.&nbsp;30&nbsp;osób.</li>
@@ -437,7 +438,7 @@ WHERE sztuka = '003';</pre>
   <dl class="skills">
     <dt>Wdrożenia</dt><dd>analiza przedwdrożeniowa, projektowanie procesów, migracje danych, specyfikacje i&nbsp;testy dodatków, szkolenia</dd>
     <dt>Narzędzia AI</dt><dd>AI literacy, czyli świadome i&nbsp;sprawne korzystanie z&nbsp;AI, wdrażanie Claude w&nbsp;pracy zespołu, budowa narzędzi wspierających wdrożenia</dd>
-    <dt>Strony WWW</dt><dd>tworzenie stron w&nbsp;JavaScript, ta też powstała z&nbsp;pomocą AI</dd>
+    <dt>Strony WWW</dt><dd>tworzenie stron w&nbsp;JavaScript; ta powstała z&nbsp;pomocą AI</dd>
     <dt>Metodyki</dt><dd>modelowanie procesów w&nbsp;BPMN&nbsp;2.0, Waterfall, Agile</dd>
     <dt>Języki</dt><dd>polski (ojczysty), angielski (C1)</dd>
   </dl>
@@ -461,6 +462,249 @@ WHERE sztuka = '003';</pre>
 </main>
 <div class="tip" role="tooltip" hidden></div>
 <div class="slot"><div class="toast" role="status" hidden></div></div>
+<template id="en">
+<article data-view="start">
+  <h1>Mikołaj Marcinkiewicz</h1>
+  <p>Comarch ERP&nbsp;XL Implementation Consultant</p>
+  <p>Production, quality control, MES and APS. I&nbsp;know the system from the database up to the add-ons people use on the shop floor.</p>
+  <button>See my add-ons</button><button>Key projects</button>
+  <p><a href="mailto:mikolajmmam@gmail.com">mikolajmmam@gmail.com</a>, Poznań, Poland</p>
+  <p>The block next to this text is my CV. Click any part to step inside, and drag to rotate the whole thing.</p>
+  <p>Tap a&nbsp;block to step inside. Drag to rotate.</p>
+  <button>Load test</button>
+</article>
+
+<article data-view="mes">
+  <h2>Comarch MES: my add-ons</h2>
+  <p><strong>I’m not afraid to write add-ons.</strong> I&nbsp;have built about 15&nbsp;JavaScript add-ons for MES with Claude Code, without involving a&nbsp;developer. 12 of them are shown above MES in the block.</p>
+  <p>Most were built in the last quarter of 2026. Some are running in production, others are still being tested.</p>
+  <button>Next: Comarch APS</button>
+</article>
+
+<article data-view="okno">
+  <h2>One window per operation</h2>
+  <p>When starting, stopping or saving an operation, the operator sees one window with notes from each department, taken from the production technology and the production order. They scan or pick a&nbsp;batch, and the window shows how many pieces came in, how many are done and how many are left.</p>
+  <p>Good pieces and rejects with a&nbsp;defect code are entered separately. The window also checks packaging standards and lets the operator top up an open pallet.</p>
+</article>
+
+<article data-view="limit">
+  <h2>Quantity lock</h2>
+  <p>Checks the quantity when an operation is saved and when it is finished. It won’t accept more pieces than the previous operation produced as good. Only the first operation may exceed the plan.</p>
+  <p>The order is made up, and the code was written for this page.</p>
+</article>
+
+<article data-view="klik">
+  <h2>Reporting in 2&nbsp;clicks</h2>
+  <p>Reporting an operation in Comarch MES used to take 20&nbsp;clicks. After I&nbsp;improved the interface, 2 are enough. Try the difference yourself.</p>
+  <b>Before</b><button>Click</button>
+  <b>After</b><button>Click</button>
+  <p>Which one reports the operation first?</p><p>The example is made up, the click counts are real.</p>
+</article>
+
+<article data-view="powloka">
+  <h2>Coating thickness</h2>
+  <p>Once the quantity is saved, a&nbsp;window opens for coating thickness measurements. It takes the tolerance from the item card and highlights readings outside it straight away. The measurements go to the quality control report in Comarch ERP&nbsp;XL, separately for each hanger.</p>
+  <p>Tolerance and measurements are made up. Move the sliders.</p>
+</article>
+
+<article data-view="spc">
+  <h2>SPC analysis</h2>
+  <p>A&nbsp;new page in MES that shows whether the process is stable and capable. It calculates Cp, Cpk, Pp and Ppk from quality control reports and draws control charts and a&nbsp;histogram. Results can be filtered by part, period and batch, then exported to CSV or PDF.</p>
+  <span>Cpk<br><b data-t="cpk"></b></span><span>Ppk<br><b data-t="ppk"></b></span>
+  <button>Add measurement</button><button>Let the line drift</button><p>The measurements are made up, the formulas are real.</p>
+</article>
+
+<article data-view="zawieszki">
+  <h2>Hanger cycles</h2>
+  <p>The hangers that carry parts through the coating line have a&nbsp;limited number of cycles. The operator scans them as they enter the line, and the add-on shows how many cycles are left. It rejects hangers that are used up or not on file, while the Comarch ERP&nbsp;XL database keeps the register and history.</p>
+  <p>Click a&nbsp;hanger to send it down the line.</p><p>Hangers and limits are made up.</p>
+</article>
+
+<article data-view="numery">
+  <h2>Serial numbers and traceability</h2>
+  <p>The operator picks or scans the serial numbers of materials issued to the production order. The add-on warns when a&nbsp;number was not issued, is already taken or is repeated. This makes it clear what every piece was made from.</p>
+  <p>A&nbsp;batch of paint turned out to be faulty. Which pieces need checking?</p><p>Pieces and batches are made up.</p>
+</article>
+
+<article data-view="kalibracja">
+  <h2>Device calibration</h2>
+  <p>During calibration the operator scans or picks the device’s serial number. The list only shows numbers from this production order that have not been calibrated yet.</p>
+  <p>The operator enters the parameters in the same window. The number is then assigned to the finished product in Comarch ERP&nbsp;XL.</p>
+</article>
+
+<article data-view="pola">
+  <h2>Required fields</h2>
+  <p>A&nbsp;shared operator window used by other add-ons. It can be moved and resized, and each workstation remembers its layout.</p>
+  <p>It suggests values and checks their format. An operation cannot be finished until the required fields are filled in.</p>
+</article>
+
+<article data-view="linia">
+  <h2>Line screen</h2>
+  <p>A&nbsp;page in MES showing the current day on the line. It displays finished pieces, rejects, OEE and production entries by operation. While open, it refreshes every 30&nbsp;seconds.</p>
+</article>
+
+<article data-view="zespol">
+  <h2>Teamwork</h2>
+  <p>One operator logs in, but several people work on the operation. The operator selects their co-workers, and the add-on adds them to every production entry. The selection is remembered, so it survives a&nbsp;page refresh.</p>
+</article>
+
+<article data-view="symbole">
+  <h2>Extra information in views</h2>
+  <p>Adds an item symbol column to the operation list in MES. MES does not return it on its own, so the add-on fetches it from Comarch ERP&nbsp;XL. The operator sees the symbol next to the product code.</p>
+</article>
+
+<article data-view="aps">
+  <h2>Comarch APS: planning</h2>
+  <p>I&nbsp;lead an internal project to build up our production planning skills, with an application based on Comarch ERP&nbsp;XL data views.</p>
+  <p>At a&nbsp;furniture manufacturer, a&nbsp;planning add-on made the schedule realistic: the factory knows what will be done and when.</p>
+  <button>Next: Comarch WMS</button>
+</article>
+
+<article data-view="serwisy">
+  <h2>Planning services</h2>
+  <p>Additional planning services in Comarch APS. I&nbsp;use JavaScript to display extra information, despite having no vendor support. I&nbsp;also lead an internal project for an APS application based on Comarch ERP&nbsp;XL data views.</p>
+</article>
+
+<article data-view="czasy">
+  <h2>Operation time calculator</h2>
+  <p>A&nbsp;report in Comarch ERP&nbsp;XL that suggests what times to enter for coating line operations. It calculates them from line throughput and the number of pieces per hanger. For each production technology it gives separate results for small and large parts.</p>
+</article>
+
+<article data-view="wms">
+  <h2>Comarch WMS: warehouse</h2>
+  <p>I&nbsp;took part in launching Comarch WMS at a&nbsp;manufacturer in the metallurgical industry. I&nbsp;was also the lead consultant there for purchasing, sales and production.</p>
+  <button>Next: C# service</button>
+</article>
+
+<article data-view="usluga">
+  <h2>C# service: the bridge between MES and ERP</h2>
+  <p>The add-ons need data that MES does not expose. A&nbsp;.NET service fetches it from the Comarch ERP&nbsp;XL database, for example routings, tolerances and SPC data. A&nbsp;new query is added as an SQL file, with no compiling and no restart.</p>
+  <p>I&nbsp;build C# solutions with the help of AI, and they run in production.</p>
+  <button>Next: Comarch ERP&nbsp;XL</button>
+</article>
+
+<article data-view="xl">
+  <h2>Comarch ERP&nbsp;XL: processes</h2>
+  <p>I&nbsp;guide clients from pre-implementation analysis and process design, through data migration, to user training.</p>
+  <li>Took part in 6&nbsp;implementations at manufacturing companies with about 20 to 500 employees. Currently leading 3 more.</li>
+  <li>Often as the lead consultant for production, purchasing and sales.</li>
+  <button>Next: MS&nbsp;SQL</button><button>Key projects</button>
+</article>
+
+<article data-view="zakupy">
+  <h2>Purchasing</h2>
+  <li>Designing purchasing processes in Comarch ERP&nbsp;XL.</li><li>Lead purchasing consultant at a&nbsp;company in the metallurgical industry and at a&nbsp;garden supplies wholesaler.</li><li>Training on purchasing documents.</li>
+</article>
+
+<article data-view="sprzedaz">
+  <h2>Sales</h2>
+  <li>Designing sales processes and training on sales documents.</li><li>Lead sales consultant at a&nbsp;company in the metallurgical industry and at a&nbsp;garden supplies wholesaler.</li><li>Comarch ERP&nbsp;XL Sales certificate, professional level.</li>
+</article>
+
+<article data-view="jakosc">
+  <h2>Quality</h2>
+  <li>Full traceability: batches and serial numbers linked to quality control results.</li><li>Triggers that put the tolerance for the actual part on the quality control report instead of the generic one.</li><li>A&nbsp;serial number entered in MES goes to the right field in the ERP.</li><li>Adapting MES to IATF and ISO requirements.</li>
+</article>
+
+<article data-view="produkcja">
+  <h2>Production</h2>
+  <li>Production technologies (BOMs and routings) for line and cellular manufacturing, production orders, planning and order settlement.</li><li>Notes from quality, production and logistics visible right on the operation schedule.</li><li>Reports for pickers and planners: what to prepare, what is missing, how much fits in a&nbsp;given day.</li><li>Comarch ERP&nbsp;XL Production certificate, professional level.</li>
+</article>
+
+<article data-view="sql">
+  <h2>MS&nbsp;SQL: data</h2>
+  <p>On the Comarch ERP&nbsp;XL database I&nbsp;build queries, views, triggers, stored procedures, reports and print templates.</p>
+  <h3>Queries</h3>
+    <li>The next serial number, counted within a&nbsp;production order or a&nbsp;month.</li>
+    <li>Routings, tolerances and SPC measurements that the .NET service passes to the MES add-ons.</li>
+  <h3>Views</h3>
+    <li>Production orders, operations and resources brought together for production planning, along with a&nbsp;report on the quality of that data.</li>
+    <li>Notes from quality, production and logistics as columns on the operation schedule.</li>
+  <h3>Triggers</h3>
+    <li>They put the part’s own tolerance on the quality control report instead of the generic one, even after the data is changed by hand.</li>
+    <li>They move a&nbsp;serial number entered in MES to the right field in the ERP.</li>
+  <h3>Procedures</h3>
+    <li>Counting hanger cycles and sending hangers for refurbishment once the limit is used up.</li>
+    <li>Event history and error log.</li>
+  <h3>Print templates and reports</h3>
+    <li>Print templates in Sprint and Crystal Reports.</li>
+    <li>Reports for pickers and planners: what to prepare, what is missing, how much fits in a&nbsp;given day.</li>
+  <h3>Migrations</h3>
+    <li>Migration of about 40,000 production technologies (BOMs and routings) in a&nbsp;single implementation.</li>
+    <li>Python scripts for data migration.</li>
+<pre>SELECT p.number, m.thickness
+FROM Pieces p
+JOIN Measurements m
+  ON m.piece = p.number
+WHERE m.thickness
+  NOT BETWEEN 60 AND 100;</pre>
+<pre>CREATE VIEW v_Plan AS
+SELECT order_no, operation,
+       quantity - good AS remaining
+FROM Operations
+WHERE good &lt; quantity;</pre>
+<pre>CREATE TRIGGER t_Tolerance ON Reports
+AFTER INSERT, UPDATE AS
+UPDATE r
+SET tol_min = p.tol_min,
+    tol_max = p.tol_max
+FROM Reports r
+JOIN inserted i ON i.id = r.id
+JOIN Parts p ON p.code = r.part;</pre>
+<pre>CREATE PROCEDURE CountCycle
+  @code char(4) AS
+UPDATE Hangers
+SET remaining = remaining - 1,
+    status = IIF(remaining = 1,
+             'refurbish', 'on line')
+WHERE code = @code AND remaining > 0;</pre>
+<pre>SELECT point, thickness,
+  IIF(thickness BETWEEN 60 AND 100,
+      'pass', 'fail')
+  AS result
+FROM Measurements
+WHERE piece = '003';</pre>
+<pre>for t in load("data.xlsx"):
+    if t.time > 0:
+        save(t)
+    else:
+        to_fix.append(t)</pre>
+  <button>Run</button>
+  <p>Code and data made up for this page.</p>
+  <button>Next: experience</button>
+</article>
+
+<article data-view="doswiadczenie">
+  <h2>Experience</h2>
+  <h3>Implementation Consultant, GRAPHCOM Sp.&nbsp;z&nbsp;o.o.</h3><p>August 2022 – present, Poznań, Poland. Comarch ERP&nbsp;XL implementation partner, where I&nbsp;started as an intern.</p>
+  <li>Designing add-ons with developers, documenting and testing them.</li>
+  <li>User training, from small teams to groups of about 30&nbsp;people.</li>
+  <li>4&nbsp;Comarch ERP&nbsp;XL presentations for new clients, all of which ended in a&nbsp;signed contract.</li>
+  <li>Client support after go-live.</li>
+  <li>A&nbsp;full set of Comarch ERP&nbsp;XL certificates at professional level: Production, Technical, Sales, Accounting.</li>
+  <h3>Skills</h3>
+  <dt>Implementation</dt><dd>pre-implementation analysis, process design, data migration, add-on specifications and testing, training</dd>
+  <dt>AI tools</dt><dd>AI literacy, meaning confident and informed use of AI, introducing Claude into the team’s work, building tools that support implementations</dd>
+  <dt>Websites</dt><dd>building websites in JavaScript; this one was made with the help of AI</dd>
+  <dt>Methods</dt><dd>process modelling in BPMN&nbsp;2.0, Waterfall, Agile</dd>
+  <dt>Languages</dt><dd>Polish (native), English (C1)</dd>
+  <button>Next: key projects</button>
+</article>
+
+<article data-view="wdrozenia">
+  <h2>Key projects</h2>
+  <p>Pick a&nbsp;project and the block will show the areas I&nbsp;was responsible for.</p>
+  <h3>Powder coating plant</h3><p>Lead consultant: production, quality control, APS, MES</p>
+    <li>Contract work on customer-supplied material. Full pre-implementation analysis of production, quality control, APS and MES.</li><li>Adapting Comarch MES to IATF and ISO requirements with my own JavaScript add-ons.</li><li>Full traceability: batches and serial numbers linked to quality control results.</li>
+  <h3>Furniture manufacturer</h3><p>Production consultant</p>
+    <li>Responsible for the entire production area in Comarch ERP&nbsp;XL.</li><li>Production technologies (BOMs and routings) for two manufacturing models: line and cellular.</li><li>A&nbsp;production planning add-on that made the schedule realistic.</li>
+  <h3>Manufacturer in the metallurgical industry</h3><p>Lead consultant: purchasing, sales, production, WMS</p>
+    <li>Training on purchasing and sales, production technologies and production orders.</li><li>Took part in launching Comarch WMS.</li><li>Migration of production technologies to Comarch ERP&nbsp;XL.</li>
+  <h3>Garden supplies manufacturer and wholesaler</h3><p>Lead consultant: purchasing, sales, production</p>
+    <li>Designed the purchasing, sales and production processes in Comarch ERP&nbsp;XL.</li><li>Documented additional tools, consulted with developers on add-ons and tested them.</li><li>Training on documents, production technologies, and the planning, execution and settlement of production orders.</li>
+  <a>Copy my e-mail</a><button>Back to start</button>
+</article>
+</template>
 <script>
 "use strict";
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -468,6 +712,18 @@ const make = (tag, props = {}, parent, data) => { const e = Object.assign(docume
 document.documentElement.classList.add("js");
 const still = matchMedia("(prefers-reduced-motion:reduce)"), small = matchMedia("(max-width:900px)");
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), mixN = (a, b, t) => a + (b - a) * t;
+
+/* ===== JĘZYK. Polski jest w tresc.html, angielski w tresc_en.html: te same elementy w tej samej kolejności.
+   L(polski, angielski) wybiera tekst, live() i teller() pamiętają, co odświeżyć po przełączeniu. Adres wersji angielskiej kończy się na ?en ===== */
+let en = /[?&]en(=|&|$)/.test(location.search);
+const L = (pl, eng) => en ? eng : pl, relang = [], live = f => { relang.push(f); f(); };
+const teller = e => { let f = () => ""; relang.push(() => { e.textContent = f(); }); return g => { f = g; e.textContent = f(); }; };
+const leaves = r => [...r.children].flatMap(c => [...c.childNodes].some(n => n.nodeType === 3 && n.data.trim()) ? [c] : leaves(c));
+const WORDS = $$("[data-view]").flatMap(v => { const e = leaves($(`[data-view=${v.dataset.view}]`, $("#en").content)); return leaves(v).map((n, i) => ({ n, pl: n.innerHTML, en: e[i].innerHTML })); });
+const swapWords = () => WORDS.forEach(w => { w.n.innerHTML = en ? w.en : w.pl; }); if (en) swapWords();
+const query = () => { const p = location.search.slice(1).split("&").filter(x => x && !/^en(=|$)/.test(x)); if (en) p.push("en"); return p.length ? "?" + p.join("&") : ""; };
+const address = () => { if (location.search !== query()) try { history.replaceState(history.state, "", location.pathname + query() + location.hash); } catch { /* adres zostaje bez zmian */ } };
+const NAMES = { usluga: "C# service", doswiadczenie: "Experience", wdrozenia: "Key projects", okno: "One window per operation", limit: "Quantity lock", klik: "Reporting in 2 clicks", powloka: "Coating thickness", spc: "SPC analysis", zawieszki: "Hanger cycles", numery: "Serial numbers and traceability", kalibracja: "Device calibration", pola: "Required fields", linia: "Line screen", zespol: "Teamwork", symbole: "Extra information in views", serwisy: "Planning services", czasy: "Operation time calculator", zakupy: "Purchasing", sprzedaz: "Sales", jakosc: "Quality", produkcja: "Production" };
 
 /* ===== ELEMENTY BLOKU: id, nazwa, w czym siedzi, ikona. Opis każdego jest w tresc.html (data-view). ===== */
 const ITEMS = [
@@ -487,7 +743,7 @@ const ITEMS = [
   ["serwisy", "Serwisy planowania", "aps", "M4 4v16h16M7 8h7M10 12h8M8 16h5"],
   ["czasy", "Kalkulator czasów operacji", "aps", "M12 4a8 8 0 1 0 .01 0M12 8v4l3 2"],
   ["zakupy", "Zakupy", "xl"], ["sprzedaz", "Sprzedaż", "xl"], ["jakosc", "Jakość", "xl"], ["produkcja", "Produkcja", "xl"]
-].map(([id, name, up, icon]) => ({ id, name, up, icon }));
+].map(([id, pl, up, icon]) => ({ id, get name() { return L(pl, NAMES[id] || pl); }, up, icon }));
 const item = Object.fromEntries(ITEMS.map(i => [i.id, i])), kids = id => ITEMS.filter(i => i.up === id && i.id !== "wdrozenia");
 const TOUR = ["start", "mes", "aps", "wms", "usluga", "xl", "sql", "doswiadczenie", "wdrozenia"];
 const upOf = v => v === "start" ? "start" : item[v].up;
@@ -521,6 +777,7 @@ box(2, "xl", 0, 0, 240, 240, 32, 26, "slab", "Comarch ERP XL", 19);
 kids("mes").forEach((i, n) => box(4, i.id, -98 + (n % 6) * 39.2, 86 + (n < 6 ? 16.500 : -16.500), 27, 27, 112, 27, "tile"));
 kids("aps").forEach((i, n) => box(4, i.id, -20 + n * 40, 0, 27, 27, 112, 27, "tile"));
 box(5, "usluga", 127, -43, 13, 13, 8, 90, "dark");
+live(() => ["doswiadczenie", "zakupy", "sprzedaz", "jakosc", "produkcja"].forEach(id => { const o = byId[id]; o.text = item[id].name; if (o.layer === 2) o.size = L(20, 18); }));
 
 /* ---------- kamera: ustawienie bloku w każdym widoku ---------- */
 const CAM = { // kąt, pochylenie, zbliżenie, podniesienie warstw: SQL, ERP, MES/APS/WMS, dodatki
@@ -555,32 +812,33 @@ const WEIGHT = { layer: 6, id: "", a: 0, b: 0, w: 96, l: 96, h: 70, skin: "dark"
 const SPOT = { zakupy: [184, -58, 9], sprzedaz: [190, 60, -8], jakosc: [188, -54, -14], produkcja: [184, 56, 12], mes: [4, 184, 4], wms: [-6, -186, -5], aps: [-186, 4, 86] }, CORNER = [[154, 154], [196, 160], [160, 197], [202, 203]];
 RUBBLE.filter(o => o.layer === 4).forEach((o, n) => { const c = CORNER[n >> 2], q = n % 4; SPOT[o.id] = [c[0] * (q % 3 ? -1 : 1), c[1] * (q > 1 ? -1 : 1), (n * 47) % 80 - 40]; });
 const pile = o => (o.id === "jakosc" && byId.zakupy.down) || (o.id === "produkcja" && byId.sprzedaz.down) ? FLOOR + 12 : FLOOR;
-const bar = $(".testbar"), tell = t => { $("span", bar).textContent = t; }, left = () => RUBBLE.filter(o => o.down).length;
+const bar = $(".testbar"), tell = teller($("span", bar)), barText = () => { $("button", bar).textContent = test && test.svc && test.svc !== "on" ? L("Zrestartuj usługę", "Restart the service") : L("Odbuduj resztę", "Rebuild the rest"); }, left = () => RUBBLE.filter(o => o.down).length;
 const lower = o => o.layer === 4 ? [byId[item[o.id].up]] : o.layer === 3 ? RUBBLE.filter(p => p.layer === 2) : [], ready = o => lower(o).every(p => !p.down);
 function crash() {
-  if (test || RUBBLE.some(o => o.f)) return; clearTimeout(bar.timer); touched(); count("Testy obciążeniowe"); test = { t: 0, hit: false, shake: 0 }; bar.hidden = false; $("button", bar).hidden = true; tell("Test obciążeniowy…"); aim(view); if (still.matches) { boom(); last = 0; } wake();
+  if (test || RUBBLE.some(o => o.f)) return; clearTimeout(bar.timer); touched(); count("Testy obciążeniowe"); test = { t: 0, hit: false, shake: 0 }; bar.hidden = false; $("button", bar).hidden = true; tell(() => L("Test obciążeniowy…", "Load test…")); aim(view); if (still.matches) { boom(); last = 0; } wake();
 }
 function boom() {
   test.hit = true; test.shake = 1; RUBBLE.forEach((o, n) => { const s = SPOT[o.id], from = [o.a, o.b, zBase(o), 0]; o.down = true; o.lift = o.vl = 0; if (still.matches) { o.pos = [s[0], s[1], pile(o), s[2]]; return; }
     o.pos = from; o.f = { from, to: [s[0], s[1], pile(o), s[2]], t: -(n % 5) * .025, dur: .75 + (n * 7 % 10) * .035, h: o.layer === 4 ? 95 + n * 13 % 60 : o.layer === 3 ? 45 : 20, turns: o.layer === 4 ? 1 + n % 2 : o.layer === 3 ? 1 : 0, ax: n * 1.700 }; });
-  test.svc = "off"; const b = $("button", bar); b.textContent = "Zrestartuj usługę"; b.disabled = b.hidden = false; tell("To tylko testy. Żeby przejść dalej, trzeba zrestartować usługę.");
+  test.svc = "off"; const b = $("button", bar); barText(); b.disabled = b.hidden = false; tell(() => L("To tylko testy. Żeby przejść dalej, trzeba zrestartować usługę.", "It’s only a test. To move on, you need to restart the service."));
 }
+relang.push(barText);
 /* bez działającej usługi nic nie ruszy, jak w życiu */
 function restart() {
-  if (!test || test.svc !== "off") return; const t = test, b = $("button", bar); t.svc = "boot"; b.disabled = true; tell("Zatrzymywanie usługi…"); wake();
-  setTimeout(() => test === t && tell("Uruchamianie usługi…"), 800);
-  setTimeout(() => { if (test !== t) return; t.svc = "on"; b.disabled = false; b.textContent = "Odbuduj resztę"; tell("Usługa działa. Klikaj klocki od dołu, żeby odbudować resztę."); wake(); }, 1900);
+  if (!test || test.svc !== "off") return; const t = test, b = $("button", bar); t.svc = "boot"; b.disabled = true; tell(() => L("Zatrzymywanie usługi…", "Stopping the service…")); wake();
+  setTimeout(() => test === t && tell(() => L("Uruchamianie usługi…", "Starting the service…")), 800);
+  setTimeout(() => { if (test !== t) return; t.svc = "on"; b.disabled = false; barText(); tell(() => L("Usługa działa. Klikaj klocki od dołu, żeby odbudować resztę.", "The service is running. Click the blocks from the bottom up to rebuild the rest.")); wake(); }, 1900);
 }
 function goHome(o, wait = 0) {
   if (!o.down || o.f && o.f.home) return; o.f = { home: true, from: o.pos.slice(), t: -wait, dur: .7, h: o.layer === 4 ? 90 : 60, turns: o.layer === 4 ? 1 : 0, ax: 1 }; if (still.matches) { o.f = o.pos = null; o.down = false; o.tum = 0; settled(); }
 }
 function rebuild(id) {
   const o = byId[id], need = lower(o).filter(p => p.down || p.f); if (o.f) return;
-  if (need.length) { tell(o.layer === 4 ? `Najpierw ${item[need[0].id].name}. Dodatek musi na czymś stać.` : "Najpierw procesy w ERP, dopiero na nich moduły."); if (!still.matches) o.f = { from: o.pos.slice(), to: o.pos.slice(), t: 0, dur: .3, h: 24, turns: 0, ax: 0 }; wake(); return; }
+  if (need.length) { const base = item[need[0].id]; tell(() => o.layer === 4 ? L(`Najpierw ${base.name}. Dodatek musi na czymś stać.`, `${base.name} first. An add-on has to stand on something.`) : L("Najpierw procesy w ERP, dopiero na nich moduły.", "ERP processes first, then the modules on top of them.")); if (!still.matches) o.f = { from: o.pos.slice(), to: o.pos.slice(), t: 0, dur: .3, h: 24, turns: 0, ax: 0 }; wake(); return; }
   goHome(o); wake();
 }
 const rest = quick => { let n = 0; for (const l of [2, 3, 4]) { const g = RUBBLE.filter(o => o.layer === l && o.down); g.forEach((o, i) => goHome(o, n + i * .05)); if (g.length) n += quick ? .12 : .35; } wake(); };
-function settled() { if (!test) return; const n = left(); if (n) { tell(`Odbudowano ${RUBBLE.length - n} z ${RUBBLE.length}.`); return; } count("Blok odbudowany"); test = null; WEIGHT.pos = null; tell(`Testy zaliczone: ${RUBBLE.length} z ${RUBBLE.length} klocków na miejscu.`); $("button", bar).hidden = true; bar.timer = setTimeout(() => { bar.hidden = true; aim(view); wake(); }, 3200); }
+function settled() { if (!test) return; const n = left(); if (n) { tell(() => L(`Odbudowano ${RUBBLE.length - n} z ${RUBBLE.length}.`, `Rebuilt ${RUBBLE.length - n} of ${RUBBLE.length}.`)); return; } count("Blok odbudowany"); test = null; WEIGHT.pos = null; tell(() => L(`Testy zaliczone: ${RUBBLE.length} z ${RUBBLE.length} klocków na miejscu.`, `Tests passed: ${RUBBLE.length} of ${RUBBLE.length} blocks in place.`)); $("button", bar).hidden = true; bar.timer = setTimeout(() => { bar.hidden = true; aim(view); wake(); }, 3200); }
 function endTest() { clearTimeout(bar.timer); bar.hidden = true; if (!test) return; test = null; WEIGHT.pos = null; if (left()) rest(true); aim(view); }
 function stepTest(dt) {
   let live = false;
@@ -739,7 +997,7 @@ let tapAt = -1e4; addEventListener("click", e => { if (e.detail && performance.n
 const drop = e => {
   if (!mode) return; const m = mode; mode = null; cv.classList.remove("drag"); wake();
   if (m.moved) { if (e.timeStamp - m.t > 90) spinV = tiltV = 0; return; } if (e.type === "pointercancel") return;
-  if (test) { setHover(""); const wait = test.svc && test.svc !== "on"; if (wait && m.id === "usluga") restart(); else if (wait && m.id && byId[m.id].down) tell(test.svc === "off" ? "Nic z tego. Najpierw trzeba zrestartować usługę." : "Chwila, usługa jeszcze wstaje…"); else if (m.id && byId[m.id].down) rebuild(m.id); else if (m.id && !RUBBLE.includes(byId[m.id])) go(m.id); return; }
+  if (test) { setHover(""); const wait = test.svc && test.svc !== "on"; if (wait && m.id === "usluga") restart(); else if (wait && m.id && byId[m.id].down) { const off = test.svc === "off"; tell(() => off ? L("Nic z tego. Najpierw trzeba zrestartować usługę.", "No luck. Restart the service first.") : L("Chwila, usługa jeszcze wstaje…", "Hold on, the service is still starting…")); } else if (m.id && byId[m.id].down) rebuild(m.id); else if (m.id && !RUBBLE.includes(byId[m.id])) go(m.id); return; }
   const id = m.id; setHover(""); if (small.matches) tapAt = performance.now(); if (small.matches) return id ? id === view ? putAway() : go(id) : go(upOf(view), false, true);
   if (id && id !== view) go(id); else if (!id || upOf(id) !== "start") go(upOf(view));
 };
@@ -750,7 +1008,8 @@ function panel(v) { return panels[v]; }
 const EASE = "cubic-bezier(.2,.75,.2,1)";
 /* telefon: blok na cały ekran albo pasek z miniaturą. Każde przywołanie to wpis w historii, więc działa zwykłe cofanie. */
 const stage = cv.parentElement, call = $(".call"), pulled = () => !!(history.state && history.state.block); 
-function dress() { root.classList.remove("away"); root.classList.toggle("dock", !full); root.classList.toggle("sheet", full && view !== "start"); call.textContent = full ? "Wróć do opisu" : "Pokaż blok"; measure(); }
+function dress() { root.classList.remove("away"); root.classList.toggle("dock", !full); root.classList.toggle("sheet", full && view !== "start"); callText(); measure(); }
+const callText = () => { call.textContent = full ? L("Wróć do opisu", "Back to details") : L("Pokaż blok", "Show the block"); }; relang.push(callText);
 function settle() { aim(view); cam.splice(0, cam.length, ...goal); vel.fill(0); }
 /* opis nie wyskakuje, tylko powoli wyłania się nad opadającym blokiem */
 const appear = (p, wait) => [...p.children].forEach((e, i) => e.animate([{ opacity: 0, transform: "translateY(10px)" }, { opacity: 1, transform: "none" }], { duration: 340, delay: wait + Math.min(i, 4) * 25, easing: "cubic-bezier(.4,0,.3,1)", fill: "backwards" }));
@@ -766,6 +1025,12 @@ const pull = () => go(view, false, true, true), putAway = () => history.state &&
 call.onclick = () => full ? putAway() : pull(); cv.addEventListener("click", () => docked() && pull());
 { let y = null; stage.addEventListener("pointerdown", e => { y = docked() ? e.clientY : null; }); addEventListener("pointerup", e => { if (y !== null && docked() && y - e.clientY > 22) pull(); y = null; }); }
 small.addEventListener("change", () => { full = view === "start" || pulled(); sheet(true); refit(); });
+/* ścieżka u góry i tytuł karty; na telefonie „Comarch” znika, żeby zmieścił się przełącznik języka */
+function crumbs() {
+  const v = view; const up = upOf(v), chain = v === "start" ? [] : up === "start" ? ["start"] : ["start", up]; path.replaceChildren(...chain.flatMap(c => [make("button", { type: "button", innerHTML: c === "start" ? "Start" : item[c].name.replace(/^Comarch /, "<span>$&</span>"), onclick: () => go(c) }), make("i")]), ...(v === "start" ? [] : [make("span", { textContent: item[v].name })]));
+  document.title = (v === "start" ? "" : item[v].name + ", ") + "Mikołaj Marcinkiewicz, " + L("konsultant Comarch ERP XL", "Comarch ERP XL consultant");
+}
+relang.push(crumbs);
 function show(v, focus, on) {
   on = v === "start" || !!on; const flip = on !== full; full = on; if (v === view) { if (flip) sheet(); return; } const old = panels[view], now = panels[v], dir = ORDER.indexOf(v) >= ORDER.indexOf(view) ? 1 : -1, first = !view;
   if (old && !still.matches) { // stara treść odjeżdża, nowa wjeżdża z tej strony, w którą idzie blok
@@ -778,18 +1043,17 @@ function show(v, focus, on) {
   const flying = small.matches && flip; if (!still.matches && !first && !flying) [...now.children].forEach((e, i) => e.animate([{ opacity: 0, transform: `translateY(${dir * 34}px)` }, { opacity: 1, transform: "none" }], { duration: 480, delay: 120 + Math.min(i, 7) * 55, easing: EASE, fill: "backwards" }));
   const o = byId[v]; if (o && o.layer === 4 && !still.matches) o.spinTo = o.spin + 360 - (o.spin % 360); if (from && byId[from]) byId[from].spinTo = Math.round(byId[from].spinTo / 360) * 360;
   $$("button", nav).forEach(b => b.dataset.go === v ? b.setAttribute("aria-current", "page") : b.removeAttribute("aria-current"));
-  const up = upOf(v), chain = v === "start" ? [] : up === "start" ? ["start"] : ["start", up]; path.replaceChildren(...chain.flatMap(c => [make("button", { type: "button", textContent: c === "start" ? "Start" : item[c].name, onclick: () => go(c) }), make("i")]), ...(v === "start" ? [] : [make("span", { textContent: item[v].name })]));
-  document.title = (v === "start" ? "" : item[v].name + ", ") + "Mikołaj Marcinkiewicz, konsultant Comarch ERP XL"; if (focus) { const h = $("h1,h2", now); h.tabIndex = -1; h.focus({ preventScroll: true }); }
+  crumbs(); if (focus) { const h = $("h1,h2", now); h.tabIndex = -1; h.focus({ preventScroll: true }); }
   if (first && v !== "start") intro = 1; setHover(""); endTest(); if (first || flip) sheet(first); else { if (small.matches) dress(); measure(); } aim(v); if (first) { cam.splice(0, cam.length, ...goal); if (v === "start" && !still.matches) busy = true; } else busy = !still.matches; lead = 0;
   if (still.matches || first) { last = 0; cancelAnimationFrame(raf); raf = 0; frame(performance.now()); } wake(); onShow[v] && onShow[v](first);
 }
 const onShow = {}, wanted = () => { const h = decodeURIComponent(location.hash.slice(1)); return panels[h] ? h : "start"; };
-function go(v, focus, on, over) { touched(); on = v === "start" || !!on; if (wanted() !== v || small.matches && on !== full) history.pushState({ block: on, over: !!over }, "", v === "start" ? location.pathname + location.search : "#" + v); show(v, focus, on); }
-addEventListener("popstate", () => show(wanted(), false, pulled())); addEventListener("hashchange", () => show(wanted(), false, pulled()));
+function go(v, focus, on, over) { touched(); on = v === "start" || !!on; if (wanted() !== v || small.matches && on !== full) history.pushState({ block: on, over: !!over }, "", location.pathname + query() + (v === "start" ? "" : "#" + v)); show(v, focus, on); }
+addEventListener("popstate", () => { address(); show(wanted(), false, pulled()); }); addEventListener("hashchange", () => show(wanted(), false, pulled()));
 
 /* spis elementów: to samo co blok, ale dla klawiatury i czytników */
-const groups = [["Warstwy", ["start", ...ITEMS.filter(i => i.up === "start").map(i => i.id)]], ["Dodatki do MES", kids("mes").map(i => i.id)], ["APS i ERP", [...kids("aps"), ...kids("xl")].map(i => i.id)]];
-for (const [t, ids] of groups) { const d = make("div", {}, nav); make("h3", { textContent: t }, d); ids.forEach(id => { const b = make("button", { type: "button", textContent: id === "start" ? "Start" : item[id].name }, d, { go: id }); b.onclick = e => { openNav(false); go(id, !e.detail); }; if (id !== "start") { b.onfocus = b.onpointerenter = () => { hover = id === "wdrozenia" ? "" : id; wake(); }; b.onblur = b.onpointerleave = () => { hover = ""; wake(); }; } }); }
+const groups = [[() => L("Warstwy", "Layers"), ["start", ...ITEMS.filter(i => i.up === "start").map(i => i.id)]], [() => L("Dodatki do MES", "MES add-ons"), kids("mes").map(i => i.id)], [() => L("APS i ERP", "APS and ERP"), [...kids("aps"), ...kids("xl")].map(i => i.id)]];
+for (const [t, ids] of groups) { const d = make("div", {}, nav); const h = make("h3", {}, d); live(() => { h.textContent = t(); }); ids.forEach(id => { const b = make("button", { type: "button" }, d, { go: id }); live(() => { b.textContent = id === "start" ? "Start" : item[id].name; }); b.onclick = e => { openNav(false); go(id, !e.detail); }; if (id !== "start") { b.onfocus = b.onpointerenter = () => { hover = id === "wdrozenia" ? "" : id; wake(); }; b.onblur = b.onpointerleave = () => { hover = ""; wake(); }; } }); }
 const opener = $("#spis"); function openNav(on, anim) { nav.classList.toggle("open", on); opener.setAttribute("aria-expanded", on); if (on && anim && !still.matches) nav.animate([{ clipPath: "inset(0 0 100% 0)" }, { clipPath: "inset(0 0 0 0)" }], { duration: 320, easing: EASE }); }
 opener.onclick = () => openNav(!nav.classList.contains("open"), true); nav.addEventListener("focusin", () => openNav(true)); nav.addEventListener("focusout", e => { if (e.relatedTarget && !nav.contains(e.relatedTarget)) openNav(false); });
 addEventListener("pointerdown", e => { if (!nav.contains(e.target) && !opener.contains(e.target)) openNav(false); });
@@ -798,8 +1062,8 @@ addEventListener("keydown", e => { if (e.key !== "Escape") return; if (test) ret
 $("[data-crash]").onclick = crash; $("button", bar).onclick = () => test && test.svc !== "on" ? restart() : rest();
 
 /* przyciski w treści */
-$$("[data-list]").forEach(l => kids(l.dataset.list).forEach(i => { const b = make("button", { type: "button", className: "cell", innerHTML: (i.icon ? picture(i) : "") + `<span>${i.name}</span>`, onclick: e => go(i.id, !e.detail) }, l); b.onpointerenter = b.onfocus = () => { hover = i.id; wake(); }; b.onpointerleave = b.onblur = () => { hover = ""; wake(); }; }));
-ITEMS.filter(i => i.up !== "start").forEach(i => { const s = kids(i.up), n = s[s.indexOf(i) + 1], p = make("p", { className: "go" }, panels[i.id]); make("button", { type: "button", className: "btn", textContent: n ? "Dalej: " + n.name : "Wróć: " + item[i.up].name }, p, { next: n ? n.id : i.up }); if (n) make("button", { type: "button", className: "btn alt", textContent: "Wszystkie" }, p, { to: i.up }); });
+$$("[data-list]").forEach(l => kids(l.dataset.list).forEach(i => { const b = make("button", { type: "button", className: "cell", innerHTML: (i.icon ? picture(i) : "") + "<span></span>", onclick: e => go(i.id, !e.detail) }, l); live(() => { $("span", b).textContent = i.name; }); b.onpointerenter = b.onfocus = () => { hover = i.id; wake(); }; b.onpointerleave = b.onblur = () => { hover = ""; wake(); }; }));
+ITEMS.filter(i => i.up !== "start").forEach(i => { const s = kids(i.up), n = s[s.indexOf(i) + 1], p = make("p", { className: "go" }, panels[i.id]); const b = make("button", { type: "button", className: "btn" }, p, { next: n ? n.id : i.up }), all = n && make("button", { type: "button", className: "btn alt" }, p, { to: i.up }); live(() => { b.textContent = n ? L("Dalej: ", "Next: ") + n.name : L("Wróć: ", "Back: ") + item[i.up].name; if (all) all.textContent = L("Wszystkie", "All"); }); });
 document.addEventListener("click", e => { const b = e.target.closest("[data-next],[data-to]"); if (b) go(b.dataset.next || b.dataset.to, !e.detail); });
 
 /* e-mail: kliknięcie kopiuje adres; link mailto zostaje w okienku i dla przeglądarek bez JS */
@@ -812,7 +1076,7 @@ async function copy(text) {
 }
 document.addEventListener("click", async e => {
   const a = e.target.closest("a[href^=mailto]"); if (!a || toast.contains(a) || e.ctrlKey || e.metaKey || e.shiftKey) return; e.preventDefault(); const mail = a.getAttribute("href").slice(7), ok = await copy(mail); count("Skopiowany e-mail");
-  toast.getAnimations().forEach(x => x.cancel()); toast.hidden = false; toast.replaceChildren(make("b", { textContent: ok ? "Zapisano w schowku" : "Nie udało się skopiować, oto adres:" }), make("span", { textContent: mail }), make("a", { href: a.href, textContent: "Otwórz pocztę" }));
+  toast.getAnimations().forEach(x => x.cancel()); toast.hidden = false; toast.replaceChildren(make("b", { textContent: ok ? L("Zapisano w schowku", "Copied to clipboard") : L("Nie udało się skopiować, oto adres:", "Could not copy, here is the address:") }), make("span", { textContent: mail }), make("a", { href: a.href, textContent: L("Otwórz pocztę", "Open mail app") }));
   if (!still.matches) toast.animate(SIDE, { duration: 420, easing: EASE }); later();
 });
 toast.addEventListener("pointerenter", () => clearTimeout(toastTimer)); toast.addEventListener("pointerleave", later); toast.addEventListener("focusin", () => clearTimeout(toastTimer)); toast.addEventListener("focusout", later);
@@ -825,75 +1089,89 @@ addEventListener("wheel", e => {
 }, { passive: true });
 
 /* wdrożenia */
-const pick = $("[data-pick]"), projects = $$("[data-areas]"); projects.forEach((p, i) => make("button", { type: "button", className: "cell", textContent: $("h3", p).textContent, onclick: () => choose(i) }, pick));
+const pick = $("[data-pick]"), projects = $$("[data-areas]"); projects.forEach((p, i) => { const b = make("button", { type: "button", className: "cell", onclick: () => choose(i) }, pick); live(() => { b.textContent = $("h3", p).textContent; }); });
 function choose(i, quiet) { picked = i; projects.forEach((p, k) => p.hidden = k !== i); $$("button", pick).forEach((b, k) => b.setAttribute("aria-pressed", k === i)); if (!quiet && !still.matches) [...projects[i].children].forEach((e, k) => e.animate([{ opacity: 0, transform: "translateX(-18px)" }, { opacity: 1, transform: "none" }], { duration: 380, delay: k * 60, easing: EASE, fill: "backwards" })); wake(); }
 
 /* ---------- przykłady do klikania; wszystkie dane wymyślone ---------- */
-const demo = n => $(`[data-demo=${n}]`), shake = e => { e.classList.remove("shake"); void e.offsetWidth; e.classList.add("shake"); }, comma = v => v.toFixed(2).replace(".", ",");
+const demo = n => $(`[data-demo=${n}]`), shake = e => { e.classList.remove("shake"); void e.offsetWidth; e.classList.add("shake"); }, comma = v => v.toFixed(2).replace(".", L(",", "."));
 { // blokada ilości
-  const d = demo("limit"), say = $("[role=status]", d), OPS = [["Cięcie", "cięcia"], ["Gięcie", "gięcia"], ["Malowanie", "malowania"]].map(([n, g]) => ({ n, g, v: 0 }));
-  OPS.forEach((o, i) => { const r = make("div", { className: "op" }, $("[data-rows]", d)); make("b", { textContent: o.n }, r); o.bar = make("i", {}, make("div", { className: "bar" }, r)); o.out = make("output", {}, r, { t: "val" + (i + 1) });
-    const b = make("button", { type: "button", className: "btn alt", textContent: "+10 szt." }, r, { t: "add" + (i + 1) }); b.setAttribute("aria-label", `${o.n}: dodaj 10 sztuk`);
-    b.onclick = () => { const p = OPS[i - 1]; if (p && o.v + 10 > p.v) { say.textContent = `${o.n} zablokowane: z ${p.g} wyszło ${p.v} dobrych sztuk, więcej nie przejdzie.`; shake(r); } else if (!p && o.v >= 60) say.textContent = "Dość cięcia, teraz gięcie."; else { o.v += 10; say.textContent = `${o.n}: zapisano, razem ${o.v} szt.`; } paint(); }; });
-  const paint = () => OPS.forEach(o => { o.bar.style.setProperty("--v", o.v / 60); o.out.textContent = o.v + " szt."; }); say.textContent = "Spróbuj zacząć od malowania."; paint();
+  const d = demo("limit"), say = teller($("[role=status]", d)), OPS = [["Cięcie", "cięcia", "Cutting"], ["Gięcie", "gięcia", "Bending"], ["Malowanie", "malowania", "Coating"]].map(([n, g, e]) => ({ name: () => L(n, e), from: () => L(g, e.toLowerCase()), v: 0 }));
+  OPS.forEach((o, i) => { const r = make("div", { className: "op" }, $("[data-rows]", d)); const title = make("b", {}, r); o.bar = make("i", {}, make("div", { className: "bar" }, r)); o.out = make("output", {}, r, { t: "val" + (i + 1) });
+    const b = make("button", { type: "button", className: "btn alt" }, r, { t: "add" + (i + 1) }); live(() => { title.textContent = o.name(); b.textContent = L("+10 szt.", "+10 pcs"); b.setAttribute("aria-label", L(`${o.name()}: dodaj 10 sztuk, +10 szt.`, `${o.name()}: add 10 pieces, +10 pcs`)); });
+    b.onclick = () => { const p = OPS[i - 1]; if (p && o.v + 10 > p.v) { const good = p.v; say(() => L(`${o.name()} zablokowane: z ${p.from()} wyszło ${good} dobrych sztuk, więcej nie przejdzie.`, `${o.name()} blocked: ${p.from()} produced ${good} good pieces, no more can go through.`)); shake(r); } else if (!p && o.v >= 60) say(() => L("Dość cięcia, teraz gięcie.", "Enough cutting, time for bending.")); else { o.v += 10; say(() => L(`${o.name()}: zapisano, razem ${o.v} szt.`, `${o.name()}: saved, ${o.v} pcs in total.`)); } paint(); }; });
+  const paint = () => OPS.forEach(o => { o.bar.style.setProperty("--v", o.v / 60); o.out.textContent = o.v + L(" szt.", " pcs"); }); say(() => L("Spróbuj zacząć od malowania.", "Try starting with coating.")); live(paint);
 }
 { // 20 kliknięć i 2 kliknięcia
-  const d = demo("klik"), say = $("[role=status]", d), R = [["stary", 20], ["nowy", 2]].map(([k, n]) => { const b = $(`[data-t=${k}]`, d), s = $(".dots", b.parentElement); for (let i = 0; i < n; i++) make("i", {}, s); return { b, s, n, v: 0 }; });
-  R.forEach((r, k) => { r.b.setAttribute("aria-label", k ? "Kliknij: nowy sposób" : "Kliknij: stary sposób"); r.b.onclick = () => { if (r.v < r.n) r.s.children[r.v++].className = "ok"; if (r.v >= r.n) { r.b.dataset.done = 1; r.b.textContent = "Gotowe"; } const [a, z] = R; say.textContent = z.v >= 2 ? a.v >= 20 ? "Obie operacje zaraportowane. Różnica: 18 kliknięć." : `Nowy sposób: operacja zaraportowana. Staremu brakuje jeszcze ${20 - a.v}.` : `Kliknięcia: stary ${a.v} z 20, nowy ${z.v} z 2.`; }; });
+  const d = demo("klik"), say = teller($("[role=status]", d)), R = [["stary", 20], ["nowy", 2]].map(([k, n]) => { const b = $(`[data-t=${k}]`, d), s = $(".dots", b.parentElement); for (let i = 0; i < n; i++) make("i", {}, s); return { b, s, n, v: 0 }; });
+  say(() => L("Kto pierwszy zaraportuje operację?", "Which one reports the operation first?"));
+  R.forEach((r, k) => { const name = () => { r.b.textContent = r.v >= r.n ? L("Gotowe", "Done") : L("Kliknij", "Click"); r.b.setAttribute("aria-label", r.b.textContent + (k ? L(": nowy sposób", ": new way") : L(": stary sposób", ": old way"))); }; live(name); r.b.onclick = () => { if (r.v < r.n) r.s.children[r.v++].className = "ok"; if (r.v >= r.n) { r.b.dataset.done = 1; name(); } const [a, z] = R; say(() => z.v >= 2 ? a.v >= 20 ? L("Obie operacje zaraportowane. Różnica: 18 kliknięć.", "Both operations reported. The difference: 18 clicks.") : L(`Nowy sposób: operacja zaraportowana. Staremu brakuje jeszcze ${20 - a.v}.`, `New way: operation reported. The old one still needs ${20 - a.v}.`) : L(`Kliknięcia: stary ${a.v} z 20, nowy ${z.v} z 2.`, `Clicks: old ${a.v} of 20, new ${z.v} of 2.`)); }; });
 }
 { // grubość powłoki
-  const d = demo("powloka"), say = $("[role=status]", d), lo = +d.dataset.min, hi = +d.dataset.max, pts = [78, 71, 54].map((v, i) => { const c = make("div", {}, $(".coat", d)), cut = make("div", { className: "cut" }, c), bar = make("i", {}, cut), out = make("span", { className: "num" }, c), inp = make("input", { type: "range", min: 30, max: 130, value: v }, c); inp.setAttribute("aria-label", `Punkt ${i + 1}, grubość w mikrometrach`); inp.oninput = paint; return { c, bar, out, inp }; });
-  function paint() { let bad = []; pts.forEach((p, i) => { const v = +p.inp.value, ok = v >= lo && v <= hi; p.c.dataset.state = ok ? "norma" : "poza"; p.bar.style.setProperty("--um", v); p.out.textContent = v + " µm"; if (!ok) bad.push(`punkt ${i + 1} ${v < lo ? "poniżej" : "powyżej"} normy`); }); say.textContent = `Norma od ${lo} do ${hi} µm. ` + (bad.length ? `Niezgodny: ${bad.join(", ")}.` : "Wszystkie punkty zgodne."); } paint();
+  const d = demo("powloka"), say = $("[role=status]", d), lo = +d.dataset.min, hi = +d.dataset.max, pts = [78, 71, 54].map((v, i) => { const c = make("div", {}, $(".coat", d)), cut = make("div", { className: "cut" }, c), bar = make("i", {}, cut), out = make("span", { className: "num" }, c), inp = make("input", { type: "range", min: 30, max: 130, value: v }, c); live(() => inp.setAttribute("aria-label", L(`Punkt ${i + 1}, grubość w mikrometrach`, `Point ${i + 1}, thickness in micrometres`))); inp.oninput = paint; return { c, bar, out, inp }; });
+  function paint() { let bad = []; pts.forEach((p, i) => { const v = +p.inp.value, ok = v >= lo && v <= hi; p.c.dataset.state = ok ? "norma" : "poza"; p.bar.style.setProperty("--um", v); p.out.textContent = v + " µm"; if (!ok) bad.push(v < lo ? L(`punkt ${i + 1} poniżej normy`, `point ${i + 1} below tolerance`) : L(`punkt ${i + 1} powyżej normy`, `point ${i + 1} above tolerance`)); }); say.textContent = L(`Norma od ${lo} do ${hi} µm. `, `Tolerance: ${lo} to ${hi} µm. `) + (bad.length ? L(`Wynik niezgodny: ${bad.join(", ")}.`, `Failed: ${bad.join(", ")}.`) : L("Wszystkie punkty zgodne.", "All points pass.")); } live(paint);
 }
 { // SPC
   const d = demo("spc"), svg = $("svg", d), say = $("[role=status]", d), lo = +d.dataset.min, hi = +d.dataset.max, V = [72, 79, 75, 78, 84, 79, 85, 90, 83, 88, 86, 80, 76, 82, 75, 73], X = i => 16 + i * 448 / 23, Y = v => 160 - (v - 50) * 150 / 60, NS = "http://www.w3.org/2000/svg";
-  const el = (t, a) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); svg.append(e); return e; }, ln = c => el("line", { class: c, x1: 0, x2: 480, y1: 0, y2: 0 }), L = [ln("tol"), ln("tol"), ln("avg"), ln("lim"), ln("lim")], run = el("path", { class: "run" }), dots = el("g", {});
+  const el = (t, a) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); svg.append(e); return e; }, ln = c => el("line", { class: c, x1: 0, x2: 480, y1: 0, y2: 0 }), LINES = [ln("tol"), ln("tol"), ln("avg"), ln("lim"), ln("lim")], run = el("path", { class: "run" }), dots = el("g", {});
   const paint = pop => { const v = V.slice(-24); d.dataset.values = JSON.stringify(v); const n = v.length, m = v.reduce((a, x) => a + x, 0) / n, s = Math.sqrt(v.reduce((a, x) => a + (x - m) ** 2, 0) / (n - 1)), w = v.slice(1).reduce((a, x, i) => a + Math.abs(x - v[i]), 0) / (n - 1) / 1.128, k = z => Math.min(hi - m, m - lo) / (3 * z), cpk = k(w), up = m + 3 * w, dn = m - 3 * w;
-    [lo, hi, m, dn, up].forEach((y, i) => L[i].style.transform = `translateY(${Y(y)}px)`); run.setAttribute("d", v.map((y, i) => (i ? "L" : "M") + X(i).toFixed(1) + " " + Y(y).toFixed(1)).join("")); dots.replaceChildren(...v.map((y, i) => { const c = document.createElementNS(NS, "circle"); c.setAttribute("cx", X(i)); c.setAttribute("cy", Y(y)); c.setAttribute("r", 4); if (y > up || y < dn || y < lo || y > hi) c.setAttribute("class", "out"); if (pop && i >= n - pop && !still.matches) c.animate([{ r: "14px", opacity: .2 }, { r: "4px", opacity: 1 }], { duration: 450, easing: EASE }); return c; }));
-    $("[data-t=cpk]", d).textContent = comma(cpk); $("[data-t=ppk]", d).textContent = comma(k(s)); say.textContent = cpk >= 1.330 ? "Proces zdolny: mieści się w tolerancji z zapasem." : cpk >= 1 ? "Na granicy: warto sprawdzić linię, zanim pojawią się braki." : "Proces niezdolny: część sztuk wyjdzie poza tolerancję."; };
-  $("[data-t=dodaj]", d).onclick = () => { V.push(clamp(Math.round(V.slice(-3).reduce((a, x) => a + x, 0) / 3 + (Math.random() - .5) * 7), 52, 108)); paint(1); }; $("[data-t=dryf]", d).onclick = () => { const b = V.at(-1); for (let i = 1; i <= 4; i++) V.push(clamp(Math.round(b + i * 3.500 + (Math.random() - .5) * 5), 52, 108)); paint(4); }; paint();
+    [lo, hi, m, dn, up].forEach((y, i) => LINES[i].style.transform = `translateY(${Y(y)}px)`); run.setAttribute("d", v.map((y, i) => (i ? "L" : "M") + X(i).toFixed(1) + " " + Y(y).toFixed(1)).join("")); dots.replaceChildren(...v.map((y, i) => { const c = document.createElementNS(NS, "circle"); c.setAttribute("cx", X(i)); c.setAttribute("cy", Y(y)); c.setAttribute("r", 4); if (y > up || y < dn || y < lo || y > hi) c.setAttribute("class", "out"); if (pop && i >= n - pop && !still.matches) c.animate([{ r: "14px", opacity: .2 }, { r: "4px", opacity: 1 }], { duration: 450, easing: EASE }); return c; }));
+    $("[data-t=cpk]", d).textContent = comma(cpk); $("[data-t=ppk]", d).textContent = comma(k(s)); say.textContent = cpk >= 1.330 ? L("Proces zdolny: mieści się w tolerancji z zapasem.", "Capable process: within tolerance, with room to spare.") : cpk >= 1 ? L("Na granicy: warto sprawdzić linię, zanim pojawią się braki.", "Borderline: worth checking the line before rejects appear.") : L("Proces niezdolny: część sztuk wyjdzie poza tolerancję.", "Process not capable: some pieces will fall outside the tolerance."); };
+  $("[data-t=dodaj]", d).onclick = () => { V.push(clamp(Math.round(V.slice(-3).reduce((a, x) => a + x, 0) / 3 + (Math.random() - .5) * 7), 52, 108)); paint(1); }; $("[data-t=dryf]", d).onclick = () => { const b = V.at(-1); for (let i = 1; i <= 4; i++) V.push(clamp(Math.round(b + i * 3.500 + (Math.random() - .5) * 5), 52, 108)); paint(4); }; live(() => { svg.setAttribute("aria-label", L("Karta kontrolna pomiarów", "Control chart of measurements")); paint(); });
   onShow.spc = first => { if (first || still.matches) return; const len = run.getTotalLength(); run.animate([{ strokeDasharray: `${len}px ${len}px`, strokeDashoffset: len + "px" }, { strokeDasharray: `${len}px ${len}px`, strokeDashoffset: "0px" }], { duration: 1100, delay: 350, easing: "ease-in-out", fill: "backwards" }); [...dots.children].forEach((c, i) => c.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 160, delay: 400 + i * 55, fill: "backwards" })); };
 }
 { // cykle zawieszek
-  const d = demo("zawieszki"), say = $("[role=status]", d); [["Z-01", 12, 20], ["Z-02", 3, 20], ["Z-03", 0, 20]].forEach(([n, v, max], i) => { const b = make("button", { type: "button", className: "cell" }, $(".hang", d), { t: "zaw" + (i + 1) }); make("span", { textContent: n }, b); const c = make("b", { textContent: v }, b, { t: "cykle" }), w = make("span", {}, b), bar = make("i", {}, make("div", { className: "bar" }, b));
-    const paint = () => { c.textContent = v; w.textContent = v === 1 ? "cykl" : v > 1 && v < 5 ? "cykle" : "cykli"; bar.style.setProperty("--v", v / max); b.classList.toggle("off", !v); }; paint();
-    b.onclick = () => { if (!v) { say.textContent = `${n} odrzucona: brak cykli. Trafia do regeneracji.`; shake(b); return; } v--; say.textContent = v ? `${n} wpuszczona na linię. Zostało cykli: ${v}.` : `${n} wpuszczona ostatni raz. Potem regeneracja.`; paint(); }; });
+  const d = demo("zawieszki"), say = teller($("[role=status]", d)); say(() => L("Kliknij zawieszkę, żeby wpuścić ją na linię.", "Click a hanger to send it down the line.")); [["Z-01", 12, 20], ["Z-02", 3, 20], ["Z-03", 0, 20]].forEach(([n, v, max], i) => { const b = make("button", { type: "button", className: "cell" }, $(".hang", d), { t: "zaw" + (i + 1) }); make("span", { textContent: n }, b); const c = make("b", { textContent: v }, b, { t: "cykle" }), w = make("span", {}, b), bar = make("i", {}, make("div", { className: "bar" }, b));
+    const paint = () => { c.textContent = v; w.textContent = L(v === 1 ? "cykl" : v > 1 && v < 5 ? "cykle" : "cykli", v === 1 ? "cycle" : "cycles"); bar.style.setProperty("--v", v / max); b.classList.toggle("off", !v); }; live(paint);
+    b.onclick = () => { if (!v) { say(() => L(`${n} odrzucona: brak cykli. Trafia do regeneracji.`, `${n} rejected: no cycles left. It goes for refurbishment.`)); shake(b); return; } v--; const rest = v; say(() => rest ? L(`${n} wpuszczona na linię. Zostało cykli: ${rest}.`, `${n} is on the line. Cycles left: ${rest}.`) : L(`${n} wpuszczona ostatni raz. Potem regeneracja.`, `${n} is on the line for the last time. Then refurbishment.`)); paint(); }; });
 }
 { // traceability
-  const d = demo("numery"), say = $("[role=status]", d), LOTS = ["P-01", "P-02", "P-03"], PIECES = [[0, 74], [0, 81], [1, 52], [2, 77], [1, 49], [0, 79], [2, 83], [1, 71], [2, 76], [0, 72], [1, 55], [2, 80]].map(([lot, um], i) => ({ sn: String(i + 1).padStart(3, "0"), lot, um, steel: i < 7 ? "Blacha B-10" : "Blacha B-11" })); let lot = 1, one = 2;
-  const A = LOTS.map((n, i) => make("button", { type: "button", className: "cell", textContent: n, onclick: () => { lot = i; one = PIECES.findIndex(p => p.lot === i); paint(); } }, $(".lots", d), { t: "partia" + i })), B = PIECES.map((p, i) => { const b = make("button", { type: "button", textContent: p.sn, onclick: () => { one = i; lot = p.lot; paint(); } }, $(".items", d), { lot: p.lot }); b.setAttribute("aria-label", "Sztuka " + p.sn); return b; });
-  function paint() { A.forEach((b, i) => b.setAttribute("aria-pressed", i === lot)); B.forEach((b, i) => { b.dataset.hit = PIECES[i].lot === lot ? 1 : 0; b.setAttribute("aria-pressed", i === one); }); const h = PIECES.filter(p => p.lot === lot), bad = h.filter(p => p.um < 60).length, p = PIECES[one]; say.textContent = `Partia ${LOTS[lot]}: ${h.length} z ${PIECES.length} sztuk. ` + (bad ? `Sprawdzasz tylko te, a ${bad} nie przeszły kontroli.` : "Wszystkie przeszły kontrolę.");
-    $(".facts", d).replaceChildren(...[["Sztuka", p.sn], ["Materiał", p.steel], ["Powłoka", `${p.um} µm, ${p.um < 60 ? "za cienka" : "w normie"}`]].flatMap(([a, b]) => [make("dt", { textContent: a }), make("dd", { textContent: b })])); } paint();
+  const d = demo("numery"), say = $("[role=status]", d), LOTS = ["P-01", "P-02", "P-03"], PIECES = [[0, 74], [0, 81], [1, 52], [2, 77], [1, 49], [0, 79], [2, 83], [1, 71], [2, 76], [0, 72], [1, 55], [2, 80]].map(([lot, um], i) => ({ sn: String(i + 1).padStart(3, "0"), lot, um, steel: i < 7 ? "B-10" : "B-11" })); let lot = 1, one = 2;
+  const A = LOTS.map((n, i) => make("button", { type: "button", className: "cell", textContent: n, onclick: () => { lot = i; one = PIECES.findIndex(p => p.lot === i); paint(); } }, $(".lots", d), { t: "partia" + i })), B = PIECES.map((p, i) => { const b = make("button", { type: "button", textContent: p.sn, onclick: () => { one = i; lot = p.lot; paint(); } }, $(".items", d), { lot: p.lot }); live(() => b.setAttribute("aria-label", L("Sztuka ", "Piece ") + p.sn)); return b; });
+  function paint() { A.forEach((b, i) => b.setAttribute("aria-pressed", i === lot)); B.forEach((b, i) => { b.dataset.hit = PIECES[i].lot === lot ? 1 : 0; b.setAttribute("aria-pressed", i === one); }); const h = PIECES.filter(p => p.lot === lot), bad = h.filter(p => p.um < 60).length, p = PIECES[one]; say.textContent = L(`Partia ${LOTS[lot]}: ${h.length} z ${PIECES.length} sztuk. `, `Batch ${LOTS[lot]}: ${h.length} of ${PIECES.length} pieces. `) + (bad ? L(`Sprawdzasz tylko te, a ${bad} nie przeszły kontroli.`, `You only check these, and ${bad} failed inspection.`) : L("Wszystkie przeszły kontrolę.", "All passed inspection."));
+    $(".facts", d).replaceChildren(...[[L("Sztuka", "Piece"), p.sn], [L("Materiał", "Material"), L("Blacha ", "Sheet metal ") + p.steel], [L("Powłoka", "Coating"), `${p.um} µm, ${p.um < 60 ? L("za cienka", "too thin") : L("w normie", "within tolerance")}`]].flatMap(([a, b]) => [make("dt", { textContent: a }), make("dd", { textContent: b })])); } live(paint);
 }
 
 { // MS SQL: sześć rodzajów pracy z bazą, każdy z kodem do uruchomienia
   const d = demo("sql"), say = $("[role=status]", d), out = $(".result", d), run = $("[data-run]", d), tabs = $("[data-kinds]"), secs = $$("[data-kind]"), codes = $$("[data-code]", d); let now = 0;
-  codes.forEach(c => c.innerHTML = c.innerHTML.replace(/\b(SELECT|FROM|JOIN|ON|WHERE|NOT|BETWEEN|AND|CREATE|VIEW|AS|TRIGGER|AFTER|INSERT|UPDATE|SET|PROCEDURE|IIF|for|in|if|else)\b/g, "<b>$1</b>"));
+  const paintCode = () => codes.forEach(c => c.innerHTML = c.innerHTML.replace(/\b(SELECT|FROM|JOIN|ON|WHERE|NOT|BETWEEN|AND|CREATE|VIEW|AS|TRIGGER|AFTER|INSERT|UPDATE|SET|PROCEDURE|IIF|for|in|if|else)\b/g, "<b>$1</b>")); live(paintCode);
   const grid = (head, rows, cls = () => "") => { const t = make("table"), h = make("tr", {}, make("thead", {}, t)), b = make("tbody", {}, t); head.forEach(x => make("th", { textContent: x, scope: "col" }, h)); rows.forEach((r, i) => { const tr = make("tr", { className: cls(r, i) }, b); r.forEach(x => make("td", { textContent: x }, tr)); }); return t; };
   const enter = (els, from = "translateX(-14px)") => still.matches || [...els].forEach((e, i) => e.animate([{ opacity: 0, transform: from }, { opacity: 1, transform: "none" }], { duration: 320, delay: i * 70, easing: EASE, fill: "backwards" }));
   const put = (node, all) => { out.replaceChildren(node); enter(all ? [node] : $$("tbody tr", node), all); };
-  const PIECES = [["001", 74], ["002", 81], ["003", 52], ["004", 77], ["005", 112]], OPS = [["ZP-7", "Cięcie", 40, 40], ["ZP-7", "Gięcie", 40, 25], ["ZP-7", "Malowanie", 40, 10], ["ZP-8", "Cięcie", 30, 0]], TECH = [["T-101", 12], ["T-102", 0], ["T-103", 8], ["T-104", 15]];
-  let prot = [], hang = [];
+  const PIECES = [["001", 74], ["002", 81], ["003", 52], ["004", 77], ["005", 112]], TECH = [["T-101", 12], ["T-102", 0], ["T-103", 8], ["T-104", 15]];
+  const ops = () => [["ZP-7", L("Cięcie", "Cutting"), 40, 40], ["ZP-7", L("Gięcie", "Bending"), 40, 25], ["ZP-7", L("Malowanie", "Coating"), 40, 10], ["ZP-8", L("Cięcie", "Cutting"), 30, 0]];
+  const H = (pl, eng) => L(pl, eng).split("|"); let prot = [], hang = [];
   const K = [
-    { name: "Zapytania", go: "Uruchom", reset() { put(grid(["numer", "grubość"], PIECES)); return "Tabela z pomiarami. Które sztuki są poza normą?"; }, run() { put(grid(["numer", "grubość"], PIECES.filter(p => p[1] < 60 || p[1] > 100), () => "bad")); return "2 z 5 sztuk poza normą."; } },
-    { name: "Widoki", go: "Uruchom", reset() { put(grid(["zlecenie", "operacja", "ilość", "dobre"], OPS)); return "Surowe operacje. Co zostało do zrobienia?"; }, run() { put(grid(["zlecenie", "operacja", "zostało"], OPS.filter(o => o[3] < o[2]).map(o => [o[0], o[1], o[2] - o[3]]), () => "new")); return "Widok pokazuje tylko to, co jeszcze zostało."; } },
-    { name: "Triggery", go: "Dodaj protokół", many: 1, reset() { prot = [["A1", "60–100"]]; put(grid(["detal", "norma"], prot)); return "MES wpisze normę ze słownika: 40–120."; }, run() { if (prot.length > 3) prot.shift(); const [k, n] = [["A1", "60–100"], ["B2", "70–90"], ["C3", "50–80"]][Math.random() * 3 | 0]; prot.push([k, "40–120"]); const t = grid(["detal", "norma"], prot, (r, i) => i === prot.length - 1 ? "bad" : ""), tr = $("tbody", t).lastChild, mine = prot.at(-1); out.replaceChildren(t); enter([tr]); mine[1] = n; setTimeout(() => { tr.className = "new"; tr.lastChild.textContent = n; if (!still.matches) tr.lastChild.animate([{ transform: "translateY(-8px)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 260, easing: EASE }); }, still.matches ? 0 : 750); return `Trigger zamienił 40–120 na normę detalu ${k}.`; } },
-    { name: "Procedury", go: "Nalicz cykl Z-02", many: 1, reset() { hang = [["Z-01", 12, "na linii"], ["Z-02", 3, "na linii"], ["Z-03", 0, "regeneracja"]]; put(grid(["kod", "zostało", "status"], hang)); return "Ile cykli zostało zawieszce Z-02?"; }, run() { const h = hang[1], had = h[1]; if (had) { h[1]--; if (had === 1) h[2] = "regeneracja"; } const t = grid(["kod", "zostało", "status"], hang, (r, i) => i === 1 ? h[1] ? "new" : "bad" : ""); out.replaceChildren(t); if (had) enter([$("tbody", t).children[1]]); return had ? h[1] ? `Zostało cykli: ${h[1]}.` : "Limit wyczerpany, Z-02 idzie do regeneracji." : "Zmieniono 0 wierszy: brak cykli."; } },
-    { name: "Wydruki", go: "Drukuj", reset() { const r = [["1", 78], ["2", 71], ["3", 52]]; put(grid(["punkt", "grubość"], r)); return "Pomiary sztuki 003 czekają na wydruk."; }, run() { const p = make("div", { className: "paper" }), top = make("p", {}, p); make("b", { textContent: "Protokół kontroli jakości" }, top); make("span", { textContent: "Sztuka 003" }, top); p.append(grid(["punkt", "grubość", "wynik"], [["1", "78 µm", "zgodny"], ["2", "71 µm", "zgodny"], ["3", "52 µm", "niezgodny"]], r => r[2] === "zgodny" ? "" : "bad")); out.replaceChildren(p); if (!still.matches) p.animate([{ clipPath: "inset(0 0 100% 0)", transform: "translateY(-10px)" }, { clipPath: "inset(0 0 0 0)", transform: "none" }], { duration: 900, easing: "steps(14)" }); return "Gotowe do podpisu."; } },
-    { name: "Migracje", go: "Importuj", reset() { put(grid(["technologia", "czas"], TECH.map(t => [t[0], t[1] + " min"]))); return "Dane z arkusza przed importem."; }, run() { put(grid(["technologia", "wynik"], TECH.map(t => [t[0], t[1] ? "zapisana" : "do poprawy: brak czasu"]), r => r[1] === "zapisana" ? "new" : "bad")); return "3 zapisane, 1 do poprawy."; } }
+    { name: () => L("Zapytania", "Queries"), go: () => L("Uruchom", "Run"), reset() { put(grid(H("numer|grubość", "number|thickness"), PIECES)); return L("Tabela z pomiarami. Które sztuki są poza normą?", "A table of measurements. Which pieces are out of tolerance?"); }, run() { put(grid(H("numer|grubość", "number|thickness"), PIECES.filter(p => p[1] < 60 || p[1] > 100), () => "bad")); return L("2 z 5 sztuk poza normą.", "2 of 5 pieces out of tolerance."); } },
+    { name: () => L("Widoki", "Views"), go: () => L("Uruchom", "Run"), reset() { put(grid(H("zlecenie|operacja|ilość|dobre", "order|operation|quantity|good"), ops())); return L("Surowe operacje. Co zostało do zrobienia?", "Raw operations. What is left to do?"); }, run() { put(grid(H("zlecenie|operacja|zostało", "order|operation|remaining"), ops().filter(o => o[3] < o[2]).map(o => [o[0], o[1], o[2] - o[3]]), () => "new")); return L("Widok pokazuje tylko to, co jeszcze zostało.", "The view shows only what is still left."); } },
+    { name: () => L("Triggery", "Triggers"), go: () => L("Dodaj protokół", "Add report"), many: 1, reset() { prot = [["A1", "60–100"]]; put(grid(H("detal|norma", "part|tolerance"), prot)); return L("MES wpisze normę ze słownika: 40–120.", "MES will enter the generic tolerance: 40–120."); }, run() { if (prot.length > 3) prot.shift(); const [k, n] = [["A1", "60–100"], ["B2", "70–90"], ["C3", "50–80"]][Math.random() * 3 | 0]; prot.push([k, "40–120"]); const t = grid(H("detal|norma", "part|tolerance"), prot, (r, i) => i === prot.length - 1 ? "bad" : ""), tr = $("tbody", t).lastChild, mine = prot.at(-1); out.replaceChildren(t); enter([tr]); mine[1] = n; setTimeout(() => { tr.className = "new"; tr.lastChild.textContent = n; if (!still.matches) tr.lastChild.animate([{ transform: "translateY(-8px)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 260, easing: EASE }); }, still.matches ? 0 : 750); return L(`Trigger zamienił 40–120 na normę detalu ${k}.`, `The trigger replaced 40–120 with the tolerance for part ${k}.`); } },
+    { name: () => L("Procedury", "Procedures"), go: () => L("Nalicz cykl Z-02", "Count cycle Z-02"), many: 1, reset() { const on = L("na linii", "on line"); hang = [["Z-01", 12, on], ["Z-02", 3, on], ["Z-03", 0, L("regeneracja", "refurbish")]]; put(grid(H("kod|zostało|status", "code|remaining|status"), hang)); return L("Ile cykli zostało zawieszce Z-02?", "How many cycles does hanger Z-02 have left?"); }, run() { const h = hang[1], had = h[1]; if (had) { h[1]--; if (had === 1) h[2] = L("regeneracja", "refurbish"); } const t = grid(H("kod|zostało|status", "code|remaining|status"), hang, (r, i) => i === 1 ? h[1] ? "new" : "bad" : ""); out.replaceChildren(t); if (had) enter([$("tbody", t).children[1]]); return had ? h[1] ? L(`Zostało cykli: ${h[1]}.`, `Cycles left: ${h[1]}.`) : L("Limit wyczerpany, Z-02 idzie do regeneracji.", "Limit used up, Z-02 goes for refurbishment.") : L("Zmieniono 0 wierszy: brak cykli.", "0 rows affected: no cycles left."); } },
+    { name: () => L("Wydruki", "Printouts"), go: () => L("Drukuj", "Print"), reset() { const r = [["1", 78], ["2", 71], ["3", 52]]; put(grid(H("punkt|grubość", "point|thickness"), r)); return L("Pomiary sztuki 003 czekają na wydruk.", "Measurements for piece 003 are waiting to be printed."); }, run() { const p = make("div", { className: "paper" }), top = make("p", {}, p), yes = L("zgodny", "pass"); make("b", { textContent: L("Protokół kontroli jakości", "Quality control report") }, top); make("span", { textContent: L("Sztuka 003", "Piece 003") }, top); p.append(grid(H("punkt|grubość|wynik", "point|thickness|result"), [["1", "78 µm", yes], ["2", "71 µm", yes], ["3", "52 µm", L("niezgodny", "fail")]], r => r[2] === yes ? "" : "bad")); out.replaceChildren(p); if (!still.matches) p.animate([{ clipPath: "inset(0 0 100% 0)", transform: "translateY(-10px)" }, { clipPath: "inset(0 0 0 0)", transform: "none" }], { duration: 900, easing: "steps(14)" }); return L("Gotowe do podpisu.", "Ready to sign."); } },
+    { name: () => L("Migracje", "Migrations"), go: () => L("Importuj", "Import"), reset() { put(grid(H("technologia|czas", "technology|time"), TECH.map(t => [t[0], t[1] + " min"]))); return L("Dane z arkusza przed importem.", "Spreadsheet data before the import."); }, run() { put(grid(H("technologia|wynik", "technology|result"), TECH.map(t => [t[0], t[1] ? L("zapisana", "saved") : L("do poprawy: brak czasu", "to fix: no time")]), (r, i) => TECH[i][1] ? "new" : "bad")); return L("3 zapisane, 1 do poprawy.", "3 saved, 1 to fix."); } }
   ];
-  let done = false; const begin = () => { done = false; run.textContent = K[now].go; say.textContent = K[now].reset(); };
+  let done = false; const begin = () => { done = false; run.textContent = K[now].go(); say.textContent = K[now].reset(); };
   const pickKind = (i, quiet) => { now = i; [...tabs.children].forEach((b, k) => b.setAttribute("aria-pressed", k === i)); secs.forEach((s, k) => s.hidden = k !== i); codes.forEach((c, k) => c.hidden = k !== i); begin(); if (quiet || still.matches) return; enter([...secs[i].children]); codes[i].animate([{ clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0 0 0)" }], { duration: 520, easing: EASE }); };
-  K.forEach((k, i) => make("button", { type: "button", className: "cell", textContent: k.name, onclick: () => pickKind(i) }, tabs));
-  run.onclick = () => { if (done) return begin(); say.textContent = K[now].run(); if (!K[now].many) { done = true; run.textContent = "Od nowa"; } out.scrollIntoView({ block: "nearest", behavior: still.matches ? "auto" : "smooth" }); if (!still.matches) { wave = 0; wake(); } };
-  pickKind(0, true);
+  K.forEach((k, i) => { const b = make("button", { type: "button", className: "cell", onclick: () => pickKind(i) }, tabs); live(() => { b.textContent = k.name(); }); });
+  run.onclick = () => { if (done) return begin(); say.textContent = K[now].run(); if (!K[now].many) { done = true; run.textContent = L("Od nowa", "Start over"); } out.scrollIntoView({ block: "nearest", behavior: still.matches ? "auto" : "smooth" }); if (!still.matches) { wave = 0; wake(); } };
+  pickKind(0, true); relang.push(begin);
 }
 
 { // który przykład ktoś uruchomił: raz na wizytę, bez wpisywanych wartości
   const used = new Set(), mark = e => { const d = e.target.closest("[data-demo]"), n = d && e.target.closest("button,input") && d.dataset.demo; if (n && !used.has(n)) { used.add(n); count("Uruchomiony przykład", { przyklad: n }); } };
   main.addEventListener("click", mark); main.addEventListener("input", mark);
 }
-make("p", { className: "stats", textContent: "Ta strona liczy odwiedziny w Umami, bez ciasteczek: otwarte sekcje, czas, przybliżoną lokalizację, urządzenie i skąd ktoś wszedł. Pomaga mi to sprawdzić, czy CV działa." }, nav);
+{ const p = make("p", { className: "stats" }, nav); live(() => { p.textContent = L("Ta strona liczy odwiedziny w Umami, bez ciasteczek: otwarte sekcje, kliknięcia (np. uruchomione przykłady, skopiowanie e-maila, zmianę języka), czas, przybliżoną lokalizację, urządzenie i skąd ktoś wszedł. Pomaga mi to sprawdzić, czy CV działa.", "This page counts visits with Umami, without cookies: sections opened, clicks (such as examples run, e-mail copied, language changed), time, approximate location, device and where the visitor came from. It helps me see whether the CV works."); }); }
+
+/* ---------- przełącznik języka: zmienia teksty w miejscu, blok zostaje tak, jak stał ---------- */
+const tongue = $("#jezyk"), CANVAS = [cv.getAttribute("aria-label"), "A rotating block that serves as navigation for this CV. From the bottom: experience, MS SQL, Comarch ERP XL, MES, APS and WMS, with add-ons on top. The same items are in the menu."];
+live(() => {
+  root.lang = L("pl", "en"); tongue.lang = L("en", "pl"); tongue.innerHTML = `<span class="full">${L("English", "Polski")}</span><span class="short">${L("EN", "PL")}</span>`; tongue.title = L("Switch to English", "Przełącz na polski");
+  opener.textContent = L("Spis", "Menu"); nav.setAttribute("aria-label", L("Wszystkie elementy", "All items")); cv.setAttribute("aria-label", L(...CANVAS));
+});
+tongue.onclick = () => {
+  en = !en; $$(".ghost").forEach(g => g.remove()); swapWords(); relang.forEach(f => f()); address(); count("Zmiana języka", { jezyk: L("pl", "en") }); hideToast();
+  if (!still.matches) for (const e of [panels[view], path, opener]) e.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 320, easing: EASE });
+  if (!fly) measure(); wake();
+};
 
 /* ---------- start ---------- */
 choose(0, true); show(wanted(), false, pulled());
