@@ -43,7 +43,7 @@ header>*{pointer-events:auto}
 .path i{width:.8rem;height:2px;background:var(--rule);flex:none}
 .path span{color:var(--soft);font-weight:400;overflow:hidden;text-overflow:ellipsis}
 .top{min-height:44px;display:inline-flex;align-items:center;font-weight:700;text-decoration:underline;text-decoration-color:var(--rule);text-decoration-thickness:2px;text-underline-offset:.3em}
-.stage{display:none}
+.stage,.call,.thumb{display:none}
 main{padding:2rem var(--pad)}
 [data-view]{display:grid;gap:1.1rem;align-content:start;margin-bottom:4rem}
 .js main{position:fixed;left:0;top:var(--top);bottom:0;width:calc(var(--pad) + min(37vw,600px) + 16px);padding:0 16px 0 var(--pad);overflow:hidden auto;scrollbar-width:thin;scrollbar-color:var(--rule) transparent;z-index:2;display:flex}
@@ -150,17 +150,36 @@ pre b{color:var(--mark)}
 @media (max-width:900px){
   :root{--top:52px}
   body{font-size:1.0625rem}
-  .js .stage{position:sticky;inset:0 auto auto;top:0;width:100%;height:44vh;height:44svh;background:var(--deep);border-bottom:1.5px solid var(--line);z-index:3}
+  /* telefon: blok zajmuje cały ekran; po wybraniu klocka zjeżdża i zostaje z niego pasek z miniaturą */
+  .js .stage{inset:0;width:auto;z-index:1;background:var(--bg)}
+  .js .stage canvas{touch-action:none}
+  .js.sheet .stage,.js.away .stage{z-index:4}
+  .js.sheet,.js.sheet body{overflow:hidden}
+  .js.dock .stage{inset:auto 0 0;height:76px;z-index:3;background:var(--deep);border-top:1.5px solid var(--line)}
+  .js.dock .stage canvas{width:calc(var(--pad) + 76px);height:100%;background:var(--bg);border-right:1.5px solid var(--line)}
+  .call{display:none;position:absolute;align-items:center;font-weight:700;touch-action:none}
+  .js.dock .call{display:flex;inset:0 0 0 calc(var(--pad) + 96px);text-decoration:underline;text-decoration-color:var(--mark);text-decoration-thickness:2px;text-underline-offset:.3em}
+  .js.sheet .call{display:flex;left:50%;bottom:20px;transform:translateX(-50%);min-height:48px;padding:.5rem 1.3rem;white-space:nowrap;background:var(--mark);color:var(--on)}
   .js main{position:relative;top:auto;bottom:auto;width:auto;padding:0 var(--pad);overflow:visible;display:block}
-  .js [data-view]{margin:0;padding:1.3rem 0 3rem}
+  .js [data-view]{margin:0;padding:calc(var(--top) + 1.2rem) 0 calc(76px + 2.4rem)}
+  .js main:has(>.cover:not([hidden])){pointer-events:none}.js .cover :is(a,button){pointer-events:auto}
+  .js .cover{min-height:100vh;min-height:100dvh;padding:calc(var(--top) + .4rem) 0 14px;grid-template:auto auto auto 1fr auto/auto minmax(0,1fr);gap:.5rem 1rem;align-content:stretch;align-items:center}
+  .js .cover>*{grid-column:1/-1}
+  .js .cover h1{grid-row:1}.js .cover .role{grid-row:2;font-size:clamp(1rem,4.9vw,1.4rem)}.js .cover .btn{padding:.5rem .9rem;font-size:1rem}.js .cover .quiet{padding:0;margin:0;font-size:.9375rem;white-space:nowrap}.js .cover .lead{grid-row:3;font-size:1.0625rem}
+  .js .cover .thumb{display:block;grid-row:4;align-self:end;text-align:center}
+  .js .cover :is(.wide,.mail,[data-next]){display:none}
+  .js .cover .go{grid-column:1;grid-row:5}.js .cover .only{grid-column:2;grid-row:5;justify-self:end}
+  html:has(.testbar:not([hidden])) .cover :is(.hint,.go,.only){visibility:hidden}
+  header{gap:.3rem}.path:not(:empty),.top{background:rgba(255,255,255,.88)}
   h1{font-size:clamp(2.6rem,11.5vw,4.4rem)}
   h2{font-size:clamp(1.7rem,7vw,2.6rem)}
-  header{gap:.3rem}.path:not(:empty),.top{background:rgba(241,248,248,.88)}
   .path i,.path span{display:none}
   .ghost{left:var(--pad);right:var(--pad)}
   nav{grid-template-columns:repeat(2,minmax(0,1fr))}
   nav button{min-height:44px}
 }
+@media (max-width:900px) and (max-height:760px){.js .cover .lead{display:none}}
+@media (max-width:900px) and (max-height:520px) and (orientation:landscape){.js .cover>*{max-width:42vw}.js .cover h1{font-size:min(2.6rem,5.6vw)}.js .cover .thumb{text-align:left}.js .cover .only{grid-column:1;grid-row:6;justify-self:start}.js .cover{grid-template-rows:auto auto auto 1fr auto auto;gap:.2rem 1rem}.js.dock .stage{height:60px}}
 @media (max-width:480px){
   .list{grid-template-columns:minmax(0,1fr)}.three{grid-template-columns:repeat(2,minmax(0,1fr))}
   pre{font-size:.9375rem}.result th,.result td{padding:.32rem .5rem}
@@ -176,15 +195,16 @@ pre b{color:var(--mark)}
 <body>
 <header><div class="path"></div><button type="button" class="top" id="spis" aria-expanded="false" aria-controls="lista">Spis</button><a class="top" href="mailto:mikolajmmam@gmail.com">E-mail</a></header>
 <nav id="lista" aria-label="Wszystkie elementy"></nav>
-<div class="stage"><canvas id="model" role="img" aria-label="Obracany blok, który jest nawigacją po CV. Od dołu: doświadczenie, MS SQL, Comarch ERP XL, MES, APS i WMS, a na górze dodatki. Te same elementy są w spisie."></canvas><div class="testbar" hidden><span role="status"></span><button type="button" class="btn">Odbuduj resztę</button></div></div>
+<div class="stage"><canvas id="model" role="img" aria-label="Obracany blok, który jest nawigacją po CV. Od dołu: doświadczenie, MS SQL, Comarch ERP XL, MES, APS i WMS, a na górze dodatki. Te same elementy są w spisie."></canvas><div class="testbar" hidden><span role="status"></span><button type="button" class="btn">Odbuduj resztę</button></div><button type="button" class="call">Pokaż blok</button></div>
 <main>
-<article data-view="start">
+<article data-view="start" class="cover">
   <h1>Mikołaj Marcinkiewicz</h1>
   <p class="role">Konsultant ds.&nbsp;wdrożeń Comarch ERP&nbsp;XL</p>
   <p class="lead">Produkcja, kontrola jakości, MES i&nbsp;APS. Znam system od bazy danych po dodatki, z&nbsp;których korzystają ludzie na hali.</p>
   <p class="go"><button class="btn" data-next="mes">Zobacz moje dodatki</button><button class="btn alt" data-to="wdrozenia">Kluczowe wdrożenia</button></p>
-  <p><a href="mailto:mikolajmmam@gmail.com">mikolajmmam@gmail.com</a>, Poznań</p>
-  <p class="hint">Blok obok to moje CV. Kliknij dowolny element, żeby do niego wejść, i&nbsp;przeciągnij, żeby obrócić całość.</p>
+  <p class="mail"><a href="mailto:mikolajmmam@gmail.com">mikolajmmam@gmail.com</a>, Poznań</p>
+  <p class="hint wide">Blok obok to moje CV. Kliknij dowolny element, żeby do niego wejść, i&nbsp;przeciągnij, żeby obrócić całość.</p>
+  <p class="hint thumb">Dotknij klocka, żeby wejść do środka. Przeciągnij, żeby obrócić.</p>
   <p class="only"><button type="button" class="top quiet" data-crash>Testy obciążeniowe</button></p>
 </article>
 
@@ -501,11 +521,13 @@ const off = (o, c = cam) => o.layer === 5 ? 0 : [0, c[3], c[4], c[5], c[6]][o.la
 const zBase = (o, c = cam) => o.layer === 5 ? 8 + c[3] : o.z + off(o, c) + (c === cam ? o.lift : 0);
 const height = (o, c = cam) => o.layer === 5 ? 74 + c[5] - c[3] : o.h;
 
+/* telefon: full = blok na całym ekranie, w przeciwnym razie miniatura w pasku na dole */
+let full = true; const root = document.documentElement, docked = () => small.matches && root.classList.contains("dock");
 function aim(v) {
-  if (test) { goal = [cam[0], 40, small.matches ? .62 : .68, 10, 30, 70, 96, 0, 0, small.matches ? -48 : 22]; free = false; spinV = tiltV = 0; return; }
-  const sel = byId[v], base = CAM[v] || CAM[item[v].up], g = base.slice();
+  if (test) { goal = [cam[0], 40, small.matches ? .74 : .68, 10, 30, 70, 96, 0, 0, small.matches ? 6 : 22]; free = false; spinV = tiltV = 0; return; }
+  const wide = small.matches && full && !CAM[v], sel = byId[wide ? item[v].up : v], base = CAM[v] || CAM[item[v].up], g = base.slice(); if (wide) v = item[v].up; // przywołany blok pokazuje też sąsiednie klocki
   if (!CAM[v]) { g[2] = item[v].up === "xl" ? 1.450 : 2; if (item[v].up !== "xl") g[6] += 14; }
-  if (small.matches) g[2] = 1 + (g[2] - 1) * .8;
+  if (small.matches) g[2] = full ? 1 + (g[2] - 1) * .8 : !CAM[v] && sel.layer === 4 ? 3.200 : g[2] * 1.150;
   g[0] += 360 * Math.round((cam[0] - g[0]) / 360);
   if (["start", "wdrozenia", "doswiadczenie", "sql", "usluga"].includes(v)) { const r = g[1] * Math.PI / 180; g[2] = Math.min(g[2], 520 / (((g[6] + 169) * Math.cos(r) + 340 * Math.sin(r)) * S0)); g.push(0, 0, (g[6] + 109) / 2); } // cały blok w kadrze
   else if (v === "xl") g.push(0, 0, 165);
@@ -558,7 +580,12 @@ function stepTest(dt) {
 function measure() {
   const q = cv.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, 2); if (!q.width) return;
   if (q.width !== W || q.height !== HH || cv.width !== Math.round(q.width * d)) { W = q.width; HH = q.height; cv.width = Math.round(W * d); cv.height = Math.round(HH * d); }
-  const top = small.matches ? 46 : 40; area = { x: W / 2, y: top + (HH - top) / 2, k: Math.min(W / (small.matches ? 460 : 520), (HH - top) / 540) };
+  if (docked()) { area = { x: W / 2, y: HH / 2, k: HH / 520 }; return; }
+  if (small.matches) { // wolne miejsce między podpisem u góry a przyciskami na dole
+    const side = HH < 520 && W > HH, c = $(".cover"), on = !c.hidden, seen = [...c.children].filter(e => e.offsetHeight), low = $(".thumb", c), up = on && !side ? Math.max(...seen.filter(e => e.offsetTop < low.offsetTop).map(e => e.offsetTop + e.offsetHeight)) : 52, end = side ? HH - 8 : on ? Math.min(low.offsetTop, HH - 84) : HH - 80, x0 = side && on ? W * .44 : 0;
+    area = { x: (x0 + W) / 2, y: (up + end) / 2, k: Math.min((W - x0) / 440, (end - up) / 520) }; return;
+  }
+  const top = 40; area = { x: W / 2, y: top + (HH - top) / 2, k: Math.min(W / 520, (HH - top) / 540) };
 }
 const wake = () => { if (!raf) { last = 0; raf = requestAnimationFrame(frame); } };
 
@@ -580,6 +607,7 @@ function frame(now) {
   boxes.forEach((o, n) => {
     const on = areas ? areas.includes(o.id) : o === sel && o.layer !== 3 && o.id !== "sql" && o.id !== "xl" && o.id !== "doswiadczenie";
     let dim = 0; if (areas) dim = on ? 0 : o.id === "xl" ? .35 : 1; else if (sel && o !== sel) dim = item[o.id].up === view ? 0 : item[view].up === o.id ? .3 : item[o.id].up === item[view].up && item[view].up !== "start" ? .55 : 1;
+    if (small.matches && full) dim *= .3;
     if (o.down && test) dim = test.svc === "on" && ready(o) ? 0 : .6; if (test && o.id === "usluga") dim = test.svc === "off" ? 1 : test.svc === "boot" ? .4 : 0; if (hover === o.id) dim *= .3;
     o.on = to(o.on, on ? 1 : 0, 9); o.dim = to(o.dim, dim, 7); o.hov = to(o.hov, hover === o.id ? 1 : 0, 14);
     const up = (o === sel ? (o.layer === 4 ? 26 : o.id === "xl" || o.layer < 2 || o.layer === 5 ? 0 : o.id === "wms" ? 78 : 12) : 0) + (areas && on ? 10 : 0) + (hover === o.id && o.layer !== 5 ? (o.layer === 4 ? 7 : 4) : 0);
@@ -608,7 +636,7 @@ function draw() {
     o.polys = []; if (o.pos && o.tum) { tumble(o, P, cs, sn, sp, s); continue; } const at0 = o.pos || [o.a, o.b, 0, 0]; const e = 1 - (1 - o.born) ** 3; if (!o.born) continue;
     const z0 = o.pos ? o.pos[2] : zBase(o) + (1 - e) * 130, z1 = z0 + height(o), r = (o.spin + at0[3]) * Math.PI / 180, rc = Math.cos(r), rs = Math.sin(r), hw = o.w / 2, hl = o.l / 2;
     const oa = at0[0], ob = at0[1], at = (u, v) => [oa + u * rc - v * rs, ob + u * rs + v * rc], C = [at(-hw, -hl), at(hw, -hl), at(hw, hl), at(-hw, hl)], T = SKIN[o.skin], fade = c => mix(c, PAPER, o.dim * .64), edge = rgb(mix(mix(LINE, PAPER, o.dim * .55), INK, o.hov * .4));
-    const face = (pts, col) => { cx.beginPath(); pts.forEach((p, i) => i ? cx.lineTo(p[0], p[1]) : cx.moveTo(p[0], p[1])); cx.closePath(); cx.globalAlpha = e; cx.fillStyle = rgb(col); cx.fill(); cx.strokeStyle = edge; cx.lineWidth = 1.300 + o.hov * .8; cx.stroke(); o.polys.push(pts); };
+    const face = (pts, col) => { cx.beginPath(); pts.forEach((p, i) => i ? cx.lineTo(p[0], p[1]) : cx.moveTo(p[0], p[1])); cx.closePath(); cx.globalAlpha = e; cx.fillStyle = rgb(col); cx.fill(); cx.strokeStyle = edge; cx.lineWidth = (docked() ? .8 : 1.300) + o.hov * .8; cx.stroke(); o.polys.push(pts); };
     const inkOn = rgb(mix(mix(INK, PAPER, o.on), PAPER, o.dim * .45));
     for (let i = 0; i < 4; i++) { // ściana między narożnikami i, i+1; widać tylko zwrócone do nas
       const A = C[i], B = C[(i + 1) % 4], na = (B[1] - A[1]), nb = -(B[0] - A[0]), len = Math.hypot(na, nb), dd = (na * sn + nb * cs) / len; if (dd <= .01) continue;
@@ -668,31 +696,50 @@ function setHover(id, x, y) {
   if (id !== hover) { hover = id; cv.classList.toggle("hit", !!id); wake(); }
   tip.hidden = !id; if (!id) return; tip.textContent = item[id].name; const w = tip.offsetWidth; tip.style.transform = `translate(${clamp(x + 16, 8, innerWidth - w - 8)}px,${Math.max(8, y - 44)}px)`;
 }
-cv.addEventListener("pointerdown", e => { if (e.button) return; touched(); spinV = tiltV = 0; const q = cv.getBoundingClientRect(); mode = { id: near(e.clientX - q.left, e.clientY - q.top), x: e.clientX, y: e.clientY, px: e.clientX, py: e.clientY, t: e.timeStamp, moved: false }; cv.setPointerCapture(e.pointerId); });
+cv.addEventListener("pointerdown", e => { if (e.button || docked()) return; touched(); spinV = tiltV = 0; const q = cv.getBoundingClientRect(); mode = { id: near(e.clientX - q.left, e.clientY - q.top), x: e.clientX, y: e.clientY, px: e.clientX, py: e.clientY, t: e.timeStamp, moved: false }; cv.setPointerCapture(e.pointerId); });
 cv.addEventListener("pointermove", e => {
-  if (!mode) { if (e.pointerType === "mouse") { const q = cv.getBoundingClientRect(); setHover(hit(e.clientX - q.left, e.clientY - q.top), e.clientX, e.clientY); } return; }
+  if (!mode) { if (e.pointerType === "mouse" && !docked()) { const q = cv.getBoundingClientRect(); setHover(hit(e.clientX - q.left, e.clientY - q.top), e.clientX, e.clientY); } return; }
   if (!mode.moved && Math.hypot(e.clientX - mode.x, e.clientY - mode.y) < 6) return;
   if (!mode.moved) { mode.moved = true; free = true; spinV = tiltV = 0; vel[0] = vel[1] = 0; mode.px = e.clientX; mode.py = e.clientY; mode.t = e.timeStamp; setHover(""); cv.classList.add("drag"); }
-  const dx = (e.clientX - mode.px) * -.42, dy = small.matches ? 0 : (e.clientY - mode.py) * .22, dt = Math.max(4, e.timeStamp - mode.t) / 1000; cam[0] += dx; cam[1] = clamp(cam[1] + dy, 16, 74);
+  const dx = (e.clientX - mode.px) * -.42, dy = (e.clientY - mode.py) * .22, dt = Math.max(4, e.timeStamp - mode.t) / 1000; cam[0] += dx; cam[1] = clamp(cam[1] + dy, 16, 74);
   spinV = mixN(spinV, clamp(dx / dt, -420, 420), .35); tiltV = mixN(tiltV, clamp(dy / dt, -160, 160), .35); mode.px = e.clientX; mode.py = e.clientY; mode.t = e.timeStamp; wake();
 });
+/* dotknięcie klocka zmienia widok od razu, więc spóźnione „click” trafiłoby w to, co jest pod palcem w nowym widoku */
+let tapAt = -1e4; addEventListener("click", e => { if (e.detail && performance.now() - tapAt < 350) { tapAt = -1e4; e.preventDefault(); e.stopPropagation(); } }, true);
 const drop = e => {
   if (!mode) return; const m = mode; mode = null; cv.classList.remove("drag"); wake();
   if (m.moved) { if (e.timeStamp - m.t > 90) spinV = tiltV = 0; return; } if (e.type === "pointercancel") return;
   if (test) { setHover(""); const wait = test.svc && test.svc !== "on"; if (wait && m.id === "usluga") restart(); else if (wait && m.id && byId[m.id].down) tell(test.svc === "off" ? "Nic z tego. Najpierw trzeba zrestartować usługę." : "Chwila, usługa jeszcze wstaje…"); else if (m.id && byId[m.id].down) rebuild(m.id); else if (m.id && !RUBBLE.includes(byId[m.id])) go(m.id); return; }
-  const id = m.id; setHover(""); if (id && id !== view) go(id); else if (!id || upOf(id) !== "start") go(upOf(view));
+  const id = m.id; setHover(""); if (small.matches) tapAt = performance.now(); if (small.matches) return id ? id === view ? putAway() : go(id) : go(upOf(view), false, true);
+  if (id && id !== view) go(id); else if (!id || upOf(id) !== "start") go(upOf(view));
 };
 cv.addEventListener("pointerup", drop); cv.addEventListener("pointercancel", drop); cv.addEventListener("pointerleave", () => mode || setHover(""));
 /* ---------- widoki ---------- */
 const main = $("main"), panels = Object.fromEntries($$("[data-view]").map(e => [e.dataset.view, e])), nav = $("nav"), path = $(".path"), ORDER = ["start", "wdrozenia", ...ITEMS.filter(i => i.id !== "wdrozenia").map(i => i.id)];
 function panel(v) { return panels[v]; }
 const EASE = "cubic-bezier(.2,.75,.2,1)";
-function show(v, focus) {
-  if (v === view) return; const old = panels[view], now = panels[v], dir = ORDER.indexOf(v) >= ORDER.indexOf(view) ? 1 : -1, first = !view;
+/* telefon: blok na cały ekran albo pasek z miniaturą. Każde przywołanie to wpis w historii, więc działa zwykłe cofanie. */
+const stage = cv.parentElement, call = $(".call"), pulled = () => !!(history.state && history.state.block); let slide = null;
+function dress() { root.classList.remove("away"); root.classList.toggle("dock", !full); root.classList.toggle("sheet", full && view !== "start"); main.inert = small.matches && full && view !== "start"; call.textContent = full ? "Wróć do opisu" : "Pokaż blok"; measure(); }
+function settle() { aim(view); cam.splice(0, cam.length, ...goal); vel.fill(0); }
+function sheet(calm) {
+  if (slide) { slide.onfinish = null; slide.cancel(); slide = null; } setHover("");
+  if (!small.matches || calm || still.matches) { dress(); if (small.matches) settle(); draw(); wake(); return; }
+  if (full) { dress(); settle(); cam[0] -= 38; cam[2] *= .8; slide = stage.animate([{ transform: "translateY(100%)" }, { transform: "none" }], { duration: 480, easing: EASE }); slide.onfinish = () => { slide = null; }; wake(); return; }
+  root.classList.remove("sheet"); root.classList.add("away"); main.inert = false; aim(view); wake(); // wybrany klocek rośnie, a blok zjeżdża i odsłania opis
+  slide = stage.animate([{ transform: "none" }, { transform: "translateY(100%)" }], { duration: 420, delay: 170, easing: "cubic-bezier(.5,0,.8,.4)", fill: "forwards" });
+  slide.onfinish = () => { slide.cancel(); dress(); settle(); draw(); wake(); slide = stage.animate([{ transform: "translateY(100%)" }, { transform: "none" }], { duration: 300, easing: EASE }); slide.onfinish = () => { slide = null; }; };
+}
+const pull = () => go(view, false, true, true), putAway = () => history.state && history.state.over ? history.back() : go(view);
+call.onclick = () => full ? putAway() : pull(); cv.addEventListener("click", () => docked() && pull());
+{ let y = null; stage.addEventListener("pointerdown", e => { y = docked() ? e.clientY : null; }); addEventListener("pointerup", e => { if (y !== null && docked() && y - e.clientY > 22) pull(); y = null; }); }
+small.addEventListener("change", () => { full = view === "start" || pulled(); sheet(true); refit(); });
+function show(v, focus, on) {
+  on = v === "start" || !!on; const flip = on !== full; full = on; if (v === view) { if (flip) sheet(); return; } const old = panels[view], now = panels[v], dir = ORDER.indexOf(v) >= ORDER.indexOf(view) ? 1 : -1, first = !view;
   if (old && !still.matches) { // stara treść odjeżdża, nowa wjeżdża z tej strony, w którą idzie blok
-    $$(".ghost").forEach(g => g.remove()); const q = old.getBoundingClientRect(), m = main.getBoundingClientRect(), g = make("div", { className: "ghost" }); g.setAttribute("aria-hidden", "true"); g.inert = true;
+    $$(".ghost").forEach(g => g.remove()); const q = old.getBoundingClientRect(), m = main.getBoundingClientRect(), g = make("div", { className: "ghost " + old.className }); g.setAttribute("aria-hidden", "true"); g.inert = true;
     g.append(...[...old.cloneNode(true).childNodes]); g.style.cssText = `top:${q.top - m.top + (small.matches ? 0 : main.scrollTop)}px;width:${q.width}px;height:${q.height}px;display:grid;gap:1.1rem;align-content:start;padding:${getComputedStyle(old).padding}`;
-    $$("[data-t],[data-demo],[data-next],[data-to],[role]", g).forEach(e => { for (const a of ["data-t", "data-demo", "data-next", "data-to", "role"]) e.removeAttribute(a); }); main.append(g);
+    $$("[data-t],[data-demo],[data-next],[data-to],[role]", g).forEach(e => { for (const a of ["data-t", "data-demo", "data-next", "data-to", "role"]) e.removeAttribute(a); }); (small.matches && flip && !full ? stage : main).append(g);
     const a = g.animate([{ opacity: 1, transform: "none" }, { opacity: 0, transform: `translateY(${-dir * 30}px)` }], { duration: 200, easing: "ease-in", fill: "forwards" }); a.onfinish = a.oncancel = () => g.remove();
   }
   for (const k in panels) panels[k].hidden = k !== v; const from = view; view = v; if (small.matches) scrollTo(0, 0); else main.scrollTop = 0;
@@ -701,12 +748,12 @@ function show(v, focus) {
   $$("button", nav).forEach(b => b.dataset.go === v ? b.setAttribute("aria-current", "page") : b.removeAttribute("aria-current"));
   const up = upOf(v), chain = v === "start" ? [] : up === "start" ? ["start"] : ["start", up]; path.replaceChildren(...chain.flatMap(c => [make("button", { type: "button", textContent: c === "start" ? "Start" : item[c].name, onclick: () => go(c) }), make("i")]), ...(v === "start" ? [] : [make("span", { textContent: item[v].name })]));
   document.title = (v === "start" ? "" : item[v].name + ", ") + "Mikołaj Marcinkiewicz, konsultant Comarch ERP XL"; if (focus) { const h = $("h1,h2", now); h.tabIndex = -1; h.focus({ preventScroll: true }); }
-  if (first && v !== "start") intro = 1; setHover(""); measure(); endTest(); aim(v); if (first) { cam.splice(0, cam.length, ...goal); if (v === "start" && !still.matches) busy = true; } else busy = !still.matches; lead = 0;
+  if (first && v !== "start") intro = 1; setHover(""); endTest(); if (first || flip) sheet(first); else { if (small.matches) dress(); measure(); } aim(v); if (first) { cam.splice(0, cam.length, ...goal); if (v === "start" && !still.matches) busy = true; } else busy = !still.matches; lead = 0;
   if (still.matches || first) { last = 0; cancelAnimationFrame(raf); raf = 0; frame(performance.now()); } wake(); onShow[v] && onShow[v](first);
 }
 const onShow = {}, wanted = () => { const h = decodeURIComponent(location.hash.slice(1)); return panels[h] ? h : "start"; };
-function go(v, focus) { touched(); if (wanted() !== v) history.pushState(null, "", v === "start" ? location.pathname + location.search : "#" + v); show(v, focus); }
-addEventListener("popstate", () => show(wanted())); addEventListener("hashchange", () => show(wanted()));
+function go(v, focus, on, over) { touched(); on = v === "start" || !!on; if (wanted() !== v || small.matches && on !== full) history.pushState({ block: on, over: !!over }, "", v === "start" ? location.pathname + location.search : "#" + v); show(v, focus, on); }
+addEventListener("popstate", () => show(wanted(), false, pulled())); addEventListener("hashchange", () => show(wanted(), false, pulled()));
 
 /* spis elementów: to samo co blok, ale dla klawiatury i czytników */
 const groups = [["Warstwy", ["start", ...ITEMS.filter(i => i.up === "start").map(i => i.id)]], ["Dodatki do MES", kids("mes").map(i => i.id)], ["APS i ERP", [...kids("aps"), ...kids("xl")].map(i => i.id)]];
@@ -714,7 +761,7 @@ for (const [t, ids] of groups) { const d = make("div", {}, nav); make("h3", { te
 const opener = $("#spis"); function openNav(on, anim) { nav.classList.toggle("open", on); opener.setAttribute("aria-expanded", on); if (on && anim && !still.matches) nav.animate([{ clipPath: "inset(0 0 100% 0)" }, { clipPath: "inset(0 0 0 0)" }], { duration: 320, easing: EASE }); }
 opener.onclick = () => openNav(!nav.classList.contains("open"), true); nav.addEventListener("focusin", () => openNav(true)); nav.addEventListener("focusout", e => { if (e.relatedTarget && !nav.contains(e.relatedTarget)) openNav(false); });
 addEventListener("pointerdown", e => { if (!nav.contains(e.target) && !opener.contains(e.target)) openNav(false); });
-addEventListener("keydown", e => { if (e.key !== "Escape") return; if (test) return endTest(); if (nav.classList.contains("open")) openNav(false); else go(upOf(view)); });
+addEventListener("keydown", e => { if (e.key !== "Escape") return; if (test) return endTest(); if (nav.classList.contains("open")) openNav(false); else if (small.matches && full && view !== "start") putAway(); else go(upOf(view)); });
 
 $("[data-crash]").onclick = crash; $("button", bar).onclick = () => test && test.svc !== "on" ? restart() : rest();
 
@@ -811,8 +858,8 @@ const demo = n => $(`[data-demo=${n}]`), shake = e => { e.classList.remove("shak
 }
 
 /* ---------- start ---------- */
-choose(0, true); show(wanted());
-document.fonts && document.fonts.load(`700 20px ${FONT}`).then(wake);
+choose(0, true); show(wanted(), false, pulled());
+document.fonts && document.fonts.load(`700 20px ${FONT}`).then(() => { measure(); draw(); wake(); });
 const refit = () => { const w = W, h = HH; measure(); if (w !== W || h !== HH) { if (!free) { aim(view); cam.splice(0, cam.length, ...goal); vel.fill(0); } draw(); wake(); } };
 new ResizeObserver(refit).observe(cv.parentElement); main.addEventListener("scroll", wake, { passive: true }); addEventListener("visibilitychange", () => { last = 0; });
 </script>
